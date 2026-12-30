@@ -42,3 +42,10 @@ button{transition:transform .12s cubic-bezier(.3,1.6,.5,1),box-shadow .12s,filte
 
 .lib .zn{border-color:#0000}.lib .zn.giu{background:none}.lib .pun{bottom:88px;font-size:clamp(28px,4.4vw,50px)}.lib .nome{opacity:.95}
 .scegli{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;width:min(760px,100%)}.vitt .sta{opacity:1}.vitt b{font:400 22px/1 "Lilita One",sans-serif;margin-left:6px}
+
+.ist{display:grid;gap:10px;text-align:left;font-size:19px;width:min(520px,100%)}.ist p{margin:0;background:#fff;border:3px solid #2a214022;border-radius:16px;padding:11px 15px}
+/* app a schermo intero: i pannelli restano fuori da orologio, tacca e barra in basso; gli sfondi arrivano al bordo */
+#home,#setup,#play,#ov{box-sizing:border-box;border:0 solid transparent;border-width:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background-origin:border-box}
+/* menu su schermi bassi: piu compatto, e se non basta scorre */
+#mb{max-height:100%;overflow:hidden auto;scrollbar-width:none}#mb::-webkit-scrollbar{display:none}
+@media(max-height:780px) and (min-width:761px){#mb{gap:14px;padding-block:14px}#home .logo{font-size:clamp(40px,9vh,72px);margin-bottom:8px}#vm{gap:9px}#vm button{min-height:50px;padding-block:5px;font-size:21px}#vm button.pr{min-height:60px;font-size:26px}#vm small{font-size:13px;margin-top:1px}#vm .ic{width:36px;height:36px}}

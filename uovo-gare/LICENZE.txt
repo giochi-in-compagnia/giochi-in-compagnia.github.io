@@ -206,3 +206,11 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Caratteri
+Lilita One, Copyright (c) 2011 Juan Montoreano, con nome riservato "Lilita".
+Nunito, Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito).
+Entrambi con licenza SIL Open Font License 1.1, https://openfontlicense.org
+
+Texture di legno, prato, asfalto, sabbia, panno e carta: originali, create per questo sito.
