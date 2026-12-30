@@ -2,7 +2,9 @@
 function creaPersonaggi(H) {
 const V = (x, y, z) => new H.Vector3(x, y, z), PI = Math.PI, GEO = {}, MAT = {}, OCC = {};
 const b64 = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
-function geometria(k, m) {
+function geometria(k, m) { const g = geometria0(k, m); g.tieni = true; return g; }
+const TB = {}, tubo = (k, f) => { if (!TB[k]) (TB[k] = f()).tieni = true; return TB[k]; };
+function geometria0(k, m) {
   if (GEO[k]) return GEO[k]; const b = b64(m.b), n = m.n, q = new Uint16Array(b, 0, n * 3), p = new Float32Array(n * 3); for (let i = 0; i < n * 3; i++) p[i] = m.lo[i % 3] + q[i] / 65535 * m.s[i % 3];
   let o = n * 6; const nn = new Int8Array(b, o, n * 3); o += n * 3; const c = new Uint8Array(b, o, n * 4); o += n * 4; const ix = new Uint16Array(b.slice(o, o + m.t * 6)), rgb = new Float32Array(n * 3), t = new Float32Array(n);
   for (let i = 0; i < n; i++) { for (let j = 0; j < 3; j++) rgb[i * 3 + j] = Math.pow(c[i * 4 + j] / 255, 2.2); t[i] = c[i * 4 + 3] / 255; }
@@ -28,8 +30,8 @@ function occhio(iri) {
   const s = x.createLinearGradient(0, 100, 0, 220); s.addColorStop(0, 'rgba(70,60,110,.5)'); s.addColorStop(1, 'rgba(70,60,110,0)'); x.fillStyle = s; x.fillRect(0, 100, 512, 120);
   const t = new H.CanvasTexture(c); t.encoding = H.sRGBEncoding; t.anisotropy = 8; return OCC[iri] = new H.MeshPhysicalMaterial({ map: t, roughness: .12, clearcoat: 1, clearcoatRoughness: .03 });
 }
-const sf = new H.SphereGeometry(1, 40, 28);
-const bs = new H.SphereGeometry(1, 36, 14, 0, PI * 2, PI / 2, PI / 2), rossoB = liscio('#8c1f33', .6, .1), rosaB = liscio('#ff7f93', .5, .3), bianB = liscio('#ffffff', .25, .6);
+const sf = new H.SphereGeometry(1, 40, 28); sf.tieni = true;
+const bs = new H.SphereGeometry(1, 36, 14, 0, PI * 2, PI / 2, PI / 2), rossoB = liscio('#8c1f33', .6, .1), rosaB = liscio('#ff7f93', .5, .3), bianB = liscio('#ffffff', .25, .6); bs.tieni = true;
 const mesh = (g, m, p) => { const o = new H.Mesh(g, m); o.castShadow = o.receiveShadow = true; if (p) p.add(o); return o; };
 const perno = (p, x, y, z) => { const g = new H.Group; g.position.set(x, y, z); p.add(g); return g; };
 /* rig: ogni pezzo ruota attorno alla propria giuntura */
@@ -45,8 +47,8 @@ function crea(nome, tinta) {
   if (A.coda) { J.coda = pz('coda', A.pc, J.corpo, O); }
   J.occhi = []; J.cig = []; const [ox, oy, oz, rx, ry] = A.oc, scuro = liscio('#3a2a33', .5, .2);
   for (const s of [1, -1]) { const e = perno(J.testa, s * ox, oy - .68, oz); e.rotation.set(-.08, s * .3, 0); const o = mesh(sf, occhio(A.iri), e); o.scale.set(rx, ry, rx * .62); o.rotation.y = s * -.22; o.castShadow = false; J.occhi.push(o);
-    if (nome !== 'rana') { const c = perno(e, s * .012, ry + .042, .012), b = mesh(new H.TubeGeometry(new H.QuadraticBezierCurve3(V(-rx * .72, -.012, 0), V(0, .04, .02), V(rx * .72, -.012, 0)), 12, .0155, 8), scuro, c); b.castShadow = false; c.rotation.z = s * -.1; J.cig.push(c); } }
-  if (A.bo) { const [by, bz, bw] = A.bo, d = V(0, by - .68 - .035, bz + .012), t = mesh(new H.TubeGeometry(new H.CatmullRomCurve3([V(-bw, by - .68 + .012, bz - bw * .42), V(-bw * .55, by - .68 - .024, bz - bw * .1), d, V(bw * .55, by - .68 - .024, bz - bw * .1), V(bw, by - .68 + .012, bz - bw * .42)]), 24, .0125, 8), scuro, J.testa); t.castShadow = false; J.chiusa = t;
+    if (nome !== 'rana') { const c = perno(e, s * .012, ry + .042, .012), b = mesh(tubo('c' + nome, () => new H.TubeGeometry(new H.QuadraticBezierCurve3(V(-rx * .72, -.012, 0), V(0, .04, .02), V(rx * .72, -.012, 0)), 12, .0155, 8)), scuro, c); b.castShadow = false; c.rotation.z = s * -.1; J.cig.push(c); } }
+  if (A.bo) { const [by, bz, bw] = A.bo, d = V(0, by - .68 - .035, bz + .012), t = mesh(tubo('b' + nome, () => new H.TubeGeometry(new H.CatmullRomCurve3([V(-bw, by - .68 + .012, bz - bw * .42), V(-bw * .55, by - .68 - .024, bz - bw * .1), d, V(bw * .55, by - .68 - .024, bz - bw * .1), V(bw, by - .68 + .012, bz - bw * .42)]), 24, .0125, 8)), scuro, J.testa); t.castShadow = false; J.chiusa = t;
     const ap = perno(J.testa, 0, by - .68 + .012, bz - bw * .12); const c = mesh(bs, rossoB, ap); c.scale.set(bw * .92, .125, bw * .55 + .02); const l = mesh(sf, rosaB, ap); l.scale.set(bw * .52, .045, bw * .3); l.position.set(0, -.085, bw * .3 + .012); const de = mesh(sf, bianB, ap); de.scale.set(bw * .7, .016, bw * .42); de.position.set(0, -.008, bw * .16); [c, l, de].forEach(o => o.castShadow = false); ap.scale.set(1, .001, 1); J.aperta = ap; }
   return { g, J, nome };
 }
