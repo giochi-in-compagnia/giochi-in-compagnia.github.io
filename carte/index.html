@@ -688,7 +688,7 @@ function seat(id,nm,av){ // un telefono si presenta
 function leaveSeat(id){S.pl=S.pl.filter(x=>x.p!==id);if(S.ph==='lobby')fitN();const q=(S.seats||[]).find(x=>x.p===id);if(q){q.p='';q.b=1}commit()}
 
 /* ---------- Chi ha creato il tavolo fa girare la partita ---------- */
-function commit(){S.v++;if(!solo)store.set('host',{code,Q,K,t:Date.now()});if(net)net.send();sent=0;render();schedule()}
+function commit(){S.v++;if(!solo)store.set('host',{code,Q,K,t:Date.now()});else if(S.ph!=='lobby')store.set('solo',S.ph==='end'?null:{Q,pid,t:Date.now()});if(net)net.send();sent=0;render();schedule()}
 function schedule(){
  clearTimeout(tm);if(!host||!S||S.ph==='lobby'||S.ph==='res'||S.ph==='end')return;
  if(S.w)tm=setTimeout(()=>{const f=feelings();adv(Q);commit();if(f)botSay(...f);else if(/^Scopa di/.test(S.msg)&&rnd(2)){const s=S.seats.findIndex(x=>S.msg==='Scopa di '+x.nm+'!');if(isBot(s))botSay(s,'🥳')}},S.w);
@@ -786,11 +786,16 @@ async function join(c){
  if(c.length!==5){err='Il codice ha 5 lettere: ricontrollalo.';return render()}
  code=c;host=solo=false;S=null;lastV=-1;log=[];seenM={};myM=[];unread=0;ticket={};err='';busy='Cerco il tavolo '+c+'…';render();
  try{await openNet(c);awake();setTimeout(()=>{if(!S&&busy){busy='';closeNet();err='Nessun tavolo aperto con questo codice. Chi l’ha creato deve avere la pagina aperta.';render()}},15000)}catch(e){if(e.message==='annullato')return;busy='';err='Non riesco a collegarmi: '+e.message+'.';render()}}
+/* partita contro il computer: salvata a ogni mossa su questo telefono */
+function resumeSolo(){
+ const h=store.get('solo');if(!h)return;closeNet();
+ try{Q=h.Q;S=Q.S;solo=host=true;code='';K={};log=[];seenM={};myM=[];unread=0;sent=0;sel=null;err='';busy='';shown=S.v;for(const x of[...S.pl,...S.seats])if(x.p&&x.p===h.pid)x.p=pid;if(mine()<0)throw new Error('posto non trovato');screen='table';render();schedule()}
+ catch(e){console.warn('partita salvata non leggibile',e);clearTimeout(tm);store.set('solo',null);Q=S=null;host=solo=false;screen='home';err='La partita salvata non si apre più: comincia una partita nuova.';render()}}
 async function resume(){
  const h=store.get('host');if(!h||!takeName())return;busy='Riapro il tavolo…';err='';render();host=true;solo=false;Q=h.Q;S=Q.S;K=h.K||{};code=h.code;
  try{await openNet(code);busy='';screen='table';commit();awake()}catch(e){if(e.message==='annullato')return;host=false;S=Q=null;busy='';err='Non riesco a riaprire il tavolo: '+e.message+'.';render()}}
 function leave(){
- clearTimeout(tm);closeSheet();if(host){store.set('host',null)}else{store.set('last',null);ticket.a={t:'leave',k:Date.now()};net&&net.send()}
+ clearTimeout(tm);closeSheet();if(solo&&host){const h=store.get('solo');if(h)store.set('solo',{...h,t:0})}else if(host){store.set('host',null)}else{store.set('last',null);ticket.a={t:'leave',k:Date.now()};net&&net.send()}
  const n=net;net=null;setTimeout(()=>{turnNo++;n&&n.close()},host?0:900);S=Q=null;host=false;screen='home';err='';$('fx').innerHTML='';render()}
 async function awake(){try{wake=await navigator.wakeLock.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&net){awake();net.wake();schedule()}});
@@ -808,7 +813,7 @@ const swatches=()=>`<div class="sw">${CLOTH.map(([k,n])=>`<button data-a="cloth"
 const ART={assi:[10,0,30],ramino:['s',9,10,11],pres:['s',12,0,1],otto:['s',7,20,33],uomo:[null,27,null],ruba:[13,33,3],briscola:[0,2,19],chiamata:[30,32,39],scopa:[6,16,9],tressette:[22,21,20],perdere:[10,12,11],cucu:[null,29,null],sette:[6,17,9],scala:['s',104,11,12],dubito:[null,null,null]};
 const art=k=>{if(VX.art[k])return`<span class="art" aria-hidden="true">${VX.art[k](card,fcard)}</span>`;const a=ART[k],f=a[0]==='s';return`<span class="art" aria-hidden="true">${(f?a.slice(1):a).map(c=>f?fcard(c):card(c)).join('')}</span>`};
 function home(){
- const keep={nm:$('nm')?.value??me.nm,code:$('code')?.value??(location.hash.slice(1).match(/^[A-Za-z]{5}$/)?.[0]||'')},h=store.get('host'),l=store.get('last'),ok=x=>x&&Date.now()-x.t<864e5;
+ const keep={nm:$('nm')?.value??me.nm,code:$('code')?.value??(location.hash.slice(1).match(/^[A-Za-z]{5}$/)?.[0]||'')},h=store.get('host'),l=store.get('last'),so=store.get('solo'),ok=x=>x&&Date.now()-x.t<864e5;
  const hand=[0,19,26,37,9].map((c,i)=>card(c).replace('style="',`style="transform:translateX(-50%) rotate(${(i-2)*13}deg);`)).join('');
  app.innerHTML=`<main class="page"><div class="hero" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe7a8" stop-opacity=".6"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></linearGradient><radialGradient id="cl" cx=".5" cy=".35" r=".7"><stop stop-color="var(--cloth)"/><stop offset="1" stop-color="var(--edge)"/></radialGradient></defs>
  <defs><pattern id="lgn" width="150" height="70" patternUnits="userSpaceOnUse"><rect width="150" height="70" fill="#8a5229"/><image href="img/legno.webp" width="150" height="70" preserveAspectRatio="none"/></pattern></defs><path d="M-60 0h520v210H-60z" fill="var(--edge)" opacity=".35"/><path d="M160 58L-10 300h420L240 58z" fill="url(#lt)"/><path d="M200 -10v32" stroke="#1a0c05" stroke-width="4"/><path d="M150 60c4-26 22-40 50-40s46 14 50 40z" fill="#d8432c"/><path d="M200 20c28 0 46 14 50 40h-50z" fill="#a92c1b"/><ellipse cx="200" cy="60" rx="50" ry="7" fill="#fff0c2"/>
@@ -821,7 +826,7 @@ function home(){
  ${err?`<p class="err" role="alert">${esc(err)}</p>`:''}
  ${ok(h)?`<button class="go xl" data-a="resume">Riprendi il tuo tavolo ${esc(h.code)}</button>`:ok(l)&&!keep.code?`<button class="go xl" data-a="rejoin">Rientra al tavolo ${esc(l.code)}</button>`:''}
  <button class="${ok(h)||ok(l)||keep.code?'':'go xl'}" data-a="create">Crea un tavolo con gli amici</button>
- <button class="solo" data-a="solo">Gioca da solo<small>Contro il computer, anche senza internet</small></button>
+ ${so&&GAMES[so.Q?.S?.g]?`<button class="solo" data-a="resumesolo">Riprendi ${esc(GAMES[so.Q.S.g].nm)}<small>La tua partita da solo, da dove eri rimasto</small></button>`:''}<button class="solo" data-a="solo">Gioca da solo<small>${so?'Partita nuova: sostituisce quella salvata':'Contro il computer, anche senza internet'}</small></button>
  <div class="or">oppure entra con un codice</div>
  <div class="join"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Codice del tavolo" placeholder="Codice"><button class="${keep.code?'go':''}" data-a="join">Entra</button></div></section>
  <nav class="quick"><button data-a="stats">${ic('stat')}Statistiche</button><button data-a="allrules">${ic('book')}Regole</button><button data-a="looks">${ic('look')}Aspetto</button>${canInstall()?`<button data-a="install">${ic('down')}Installa</button>`:''}<button data-a="privacy">${ic('lock')}Privacy</button></nav>`}
@@ -982,7 +987,7 @@ let prompt_=null;const standalone=()=>matchMedia('(display-mode: standalone)').m
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
 function rules(g){const G=GAMES[g];openSheet(`<h2>${G.nm}</h2><ul>${G.rules.map(x=>`<li>${x}</li>`).join('')}</ul><button data-a="close">Chiudi</button>`)}
 const A={
- create:()=>create(false),solo:()=>create(true),join:()=>join($('code').value),rejoin:()=>join(store.get('last').code),resume,
+ create:()=>create(false),solo:()=>create(true),join:()=>join($('code').value),rejoin:()=>join(store.get('last').code),resume,resumesolo:resumeSolo,
  async share(){if(inClaude){try{await navigator.clipboard.writeText(code);openSheet(`<h2>Codice copiato</h2><p class="big">${esc(code)}</p><button data-a="close">Chiudi</button>`)}catch{openSheet(`<h2>Il codice</h2><p class="big">${esc(code)}</p><button data-a="close">Chiudi</button>`)}return}
   const web=location.protocol.startsWith('http'),u=location.href.split('#')[0].split('?')[0]+'#'+code;let q='';if(web)try{if(!window.qrcode)await script('lib/qrcode.js');const z=window.qrcode(0,'M');z.addData(u);z.make();q=`<div class="qr">${z.createSvgTag({cellSize:4,margin:16,scalable:true})}</div><p class="note" style="text-align:center">Chi è vicino a te inquadra il codice con la fotocamera.</p>`}catch(e){console.warn(e)}
   openSheet(`<h2>Invita al tavolo</h2>${q}<p class="big" style="text-align:center">${esc(code)}</p>${web?`${navigator.share?'<button class="go" data-a="sharelink">Manda il link</button>':''}<button data-a="copylink">Copia il link</button>`:''}<button data-a="close">Chiudi</button>`)},
@@ -1005,7 +1010,7 @@ const A={
  mute(){mute=!mute;store.set('mute',mute?1:null);A.menu()},sort(v){sortBy=v;manual=false;store.set('sort',v);render()},
  chat(){unread=0;badge();openSheet(`<h2>Chat</h2><div class="emo">${EMO.map(e=>`<button data-a="emo" data-v="${e}">${e}</button>`).join('')}</div><div class="fr">${FRASI.map(e=>`<button data-a="emo" data-v="${e}">${e}</button>`).join('')}</div><div id="log" aria-live="polite">${log.length?log.map(line).join(''):'<p class="note">Ancora nessun messaggio. Rompi il ghiaccio.</p>'}</div><div class="join"><input id="msg" maxlength="120" autocomplete="off" aria-label="Messaggio" placeholder="Scrivi agli altri"><button class="go" data-a="sendmsg">Invia</button></div><button data-a="close">Torna al tavolo</button>`,'chat');const l=$('log');l.scrollTop=l.scrollHeight},
  emo(v){A.close();post(v)},sendmsg(){const i=$('msg');post(i.value);i.value='';i.focus()},
- leave(){openSheet(`<h2>${host&&!solo?'Chiudere il tavolo?':'Uscire dal tavolo?'}</h2><p>${host&&!solo?'La partita finisce per tutti.':solo?'La partita di prova va persa.':'Il computer prenderà il tuo posto.'}</p><button class="go" data-a="leaveok">${host&&!solo?'Chiudi il tavolo':'Esci'}</button><button data-a="close">Resta</button>`)},leaveok:leave,
+ leave(){openSheet(`<h2>${host&&!solo?'Chiudere il tavolo?':'Uscire dal tavolo?'}</h2><p>${host&&!solo?'La partita finisce per tutti.':solo?(S.ph==='lobby'||S.ph==='end'?'Torni alla prima schermata.':'La partita resta salvata: la riprendi quando vuoi dalla prima schermata.'):'Il computer prenderà il tuo posto.'}</p><button class="go" data-a="leaveok">${host&&!solo?'Chiudi il tavolo':'Esci'}</button><button data-a="close">Resta</button>`)},leaveok:leave,
  score(){openSheet(`<h2>Punti</h2><p>${S.g==='perdere'||SK(S.g)||GAMES[S.g].low?'Si perde a':'Obiettivo:'} ${S.goal} ${S.g==='perdere'||SK(S.g)?'punti':GAMES[S.g].gl}</p><table><tbody>${S.sc.map((s,t)=>`<tr><td>${tname(t)}</td><td>${s}</td></tr>`).join('')}</tbody></table><button data-a="close">Chiudi</button>`)},
  menu(){openSheet(`<h2>Menu</h2>${solo?'':`<p>Codice del tavolo: <b>${esc(code)}</b></p><button data-a="share">Invita qualcuno</button>`}<button data-a="edit">Modifica il tuo avatar</button><b>Colore del panno</b>${swatches()}<button data-a="mute">${mute?'Attiva i suoni':'Togli i suoni'}</button><button data-a="rules">Regole di ${GAMES[S.g].nm}</button>${host?'<button data-a="tolobby">Interrompi e cambia gioco</button>':''}<button data-a="leave">${host&&!solo?'Chiudi il tavolo':'Esci'}</button><button data-a="close">Torna a giocare</button>`)},
  seat(v){const q=S.seats[v];if(!host||!q.p||q.p===pid)return;openSheet(`<h2>${esc(q.nm)}</h2><p>${q.b?'Ora gioca il computer al suo posto.':'Se si è assentato, può giocare il computer al suo posto finché non torna.'}</p><button class="go" data-a="auto" data-v="${v}">${q.b?'Ridai il posto a '+esc(q.nm):'Fai giocare il computer'}</button><button data-a="close">Chiudi</button>`)},
@@ -1032,7 +1037,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code'
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(screen!=='home')render()},120)});
 render();
 /* rientro automatico: invito nel link, tavolo creato da me, ultimo tavolo */
-{const inv=location.hash.slice(1).match(/^[A-Za-z]{5}$/)?.[0]?.toUpperCase(),h=store.get('host'),l=store.get('last'),fr=(x,ms)=>x&&Date.now()-x.t<ms;
+{const inv=location.hash.slice(1).match(/^[A-Za-z]{5}$/)?.[0]?.toUpperCase(),h=store.get('host'),l=store.get('last'),so=store.get('solo'),fr=(x,ms)=>x&&Date.now()-x.t<ms;
+ if(!inv&&fr(so,72e5)&&!(h&&h.t>so.t)&&!(l&&l.t>so.t))resumeSolo();else
  if(me.nm){if(fr(h,72e5)&&(!inv||inv===h.code))resume();else if(inv)join(inv);else if(fr(l,72e5))join(l.code)}}
 if(!inClaude&&location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
