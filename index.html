@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Giochi in compagnia</title>
+<meta name="description" content="Giochi gratuiti da fare insieme, ognuno con il suo telefono: carte, dadi, giochi da tavolo e una gara a squadre in 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#12243b">
+<meta property="og:title" content="Giochi in compagnia"><meta property="og:description" content="Scegli il gioco e invita gli altri: basta un telefono a testa."><meta property="og:image" content="https://giochi-in-compagnia.github.io/uovo.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="carte/icone/icona-192.png">
+<style>
+@font-face{font-family:Caprasimo;src:url(font/caprasimo.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(font/figtree.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#12243b;color:#fdf6e6;font:17px/1.5 Figtree,system-ui,sans-serif;display:flex;flex-direction:column}
+header{padding:calc(26px + env(safe-area-inset-top)) 18px 20px;text-align:center}
+h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;margin:0}h1{font-size:clamp(38px,10vw,60px)}h2{font-size:clamp(29px,7vw,38px)}p{margin:0}header p{margin-top:8px;color:#bcd0e4}
+main{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;width:100%;max-width:1120px;margin:auto;padding:0 16px 22px}
+a.g{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 12px 30px #0007;transition:transform .15s}a.g:hover{transform:translateY(-4px)}a.g:active{transform:scale(.985)}a:focus-visible{outline:4px solid #f7bd3a;outline-offset:3px}
+.pic{aspect-ratio:2/1;position:relative;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.c{background:#0f5063}.u{background:#5b2aa8}.u .pic img{object-position:50% 88%}
+.t{padding:15px 20px 20px;display:grid;gap:7px;flex:1;align-content:start}.t b{color:#ffd566}
+.go{margin-top:6px;justify-self:start;background:linear-gradient(#ffd566,#f7bd3a);color:#14262b;font-weight:800;border-radius:14px;padding:12px 24px;box-shadow:0 4px 0 #b87408}
+footer{text-align:center;color:#9fb6cc;font-size:14px;padding:0 18px calc(20px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Giochi in compagnia</h1><p>Scegli il gioco e chiama gli altri. Gratis, senza account.</p></header>
+<main>
+<a class="g c" href="carte/"><div class="pic"><img src="carte.jpg" alt=""></div><div class="t"><h2>Carte in compagnia</h2><p><b>Da 2 a 6, un telefono a testa.</b> 27 giochi: briscola, scala 40, burraco, dadi, tombola, scacchi e altri. Anche da soli contro il computer.</p><span class="go">Gioca</span></div></a>
+<a class="g u" href="uovo/"><div class="pic"><img src="uovo.jpg" alt=""></div><div class="t"><h2>Occhio all’uovo!</h2><p><b>Gara a coppie sullo schermo grande.</b> Il tabellone va sul tablet o sulla TV, i telefoni fanno da joystick. Quiz, mimo, disegni e parole vietate.</p><span class="go">Gioca</span></div></a>
+</main>
+<footer>Fatti per le serate con gli amici</footer>
+</body></html>
