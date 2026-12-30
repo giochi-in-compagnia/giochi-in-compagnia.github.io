@@ -193,7 +193,7 @@ input::placeholder{color:#8fb5bb}
 .hd button{background:none;box-shadow:none;padding:0;border-radius:8px;flex:none;transition:transform .14s;min-height:0;transform:translateY(var(--y,0px)) rotate(var(--r,0deg));transform-origin:50% 100%;touch-action:none}
 .hd button.sel{transform:translateY(-18px)}
 .hd button.sel .cd{box-shadow:0 0 0 3px var(--gold),0 6px 14px #0009}
-.hd button.nu .cd{box-shadow:0 0 0 3px #7cf0c0,0 0 14px #7cf0c0}
+.hd button.nu .cd{box-shadow:0 0 0 3px #7cf0c0,0 0 14px #7cf0c0;animation:nu 2.6s var(--nd,0ms) forwards}@keyframes nu{75%{box-shadow:0 0 0 3px #7cf0c0,0 0 14px #7cf0c0}to{box-shadow:0 1px 1px #0008,0 4px 8px #0005}}
 .hd button.no .cd{filter:brightness(.55)}
 .hd button.drag{transition:none;z-index:5;position:relative;pointer-events:none}.hd button.drag .cd{box-shadow:0 0 0 3px var(--gold),0 14px 24px #000a}
 .hd.deal button{animation:deal .35s calc(var(--i)*45ms) cubic-bezier(.2,.9,.3,1) backwards}@keyframes deal{from{transform:translate(0,-55vh) rotate(160deg) scale(.5);opacity:0}}
@@ -282,6 +282,9 @@ th:first-child,td:first-child{text-align:left}td:last-child{font-weight:800;colo
 .giro{flex-wrap:nowrap;gap:6px;max-width:100%}.giro>div{padding:4px}.giro .cd,.giro .slot{width:clamp(44px,14.5vw,84px)}
 .g-quart{justify-content:safe center}.qrt{grid-template-columns:1fr 1fr;max-width:560px}.qrt>div{display:block;padding:5px 9px;min-width:0}.qrt b{display:block;font-size:14px;margin-bottom:2px}.qrt span{min-height:22px;gap:3px}.qrt i{padding:2px 7px}.g-quart .pile2 .cd,.g-quart .slot{width:clamp(38px,8vh,70px)}.g-oca{overflow:hidden}
 .scelto{display:flex;align-items:center;gap:16px}.scelto h3{font-size:26px;line-height:1.1}.scelto>div{flex:1;min-width:0}.scelto .art{display:flex;justify-content:center;align-items:center;flex:0 0 104px;height:72px;overflow:hidden}.scelto .art .cd{width:42px;flex:none;margin:0 -5px}.scelto .art .die{width:32px;margin:1px}.scelto .art .dt{width:48px;margin:0 2px}.scelto .art>svg{height:52px}
+.hd{padding:10px 8px 13px;min-height:90px}.hd.two{padding-top:10px}.ord{min-height:20px;padding-top:2px}.ord button{min-height:32px}.ord.vuo{min-height:0;padding:0}
+#play{height:calc(100% + max(0px,env(safe-area-inset-bottom) - 14px))}
+.m2{left:20%}.m3{left:17%;top:75%}.m4{left:17%;top:14%}.m5{top:61%}.m6{top:65%}.m5 .cd,.m6 .cd{width:clamp(28px,min(8.5vw,4.6vh),46px)}
 </style>
 
 <div id="room"></div>
@@ -746,15 +749,16 @@ const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</sv
 const chatBtn=x=>`<button class="chatb" data-a="chat" aria-label="Chat ed emoji">${ic('chat')}${x?'':' Chat'}<u>${unread||''}</u></button>`;
 
 /* ---------- Mano: ordine automatico o a piacere ---------- */
-let ord=[], manual=false, sortBy=store.get('sort')||'', rk='', had=[], nu=[], drag=null, late=false, dealt='';
+let ord=[], manual=false, sortBy=store.get('sort')||'', rk='', had=[], nu=[], nuT=0, drag=null, late=false, dealt='';
 function arrange(h){
- const k=[code,S.g,S.r,S.d].join('/');if(k!==rk){rk=k;ord=[];manual=false;had=[...h];nu=[]}
- const add=h.filter(c=>!had.includes(c));if(add.length||h.length!==had.length){nu=had.length&&add.length<4?add:[];had=[...h]}
+ const k=[code,S.mid,S.g,S.r,S.d].join('/');if(k!==rk){rk=k;ord=[];manual=false;had=[...h];nu=[]}
+ const add=h.filter(c=>!had.includes(c));if(add.length||h.length!==had.length){nu=had.length&&add.length<4?add:[];nuT=Date.now();had=[...h]}
+ {const e=Date.now()-nuT;if(e>2600)nu=[];document.documentElement.style.setProperty('--nd',-Math.min(e,2600)+'ms')}
  if(manual){ord=ord.filter(c=>h.includes(c));for(const c of h)if(!ord.includes(c))ord.push(c);return[...ord]}
  const F=SK(S.g)||S.g==='otto'||S.g==='pres'||S.g==='burraco'||S.g==='cuori'||S.g==='riga',u=S.g==='burraco'?(c=>bw(c)?9:fu(c)):F?c=>jol(c)?9:fu(c):U,O=isTrick(S.g)?(S.g==='briscola'||S.g==='chiamata'?BO:TO):null,v=S.g==='pres'?PO:S.g==='cuori'?hv:S.g==='burraco'?(c=>bw(c)?90+fr(c)%13+(jol(c)?9:0):fr(c)):F?c=>jol(c)?99:fr(c):O?c=>O.indexOf(R(c)):R,by=sortBy||(S.g==='dubito'||S.g==='pres'||S.g==='quart'?'valore':S.g==='briscola'||S.g==='sette'||S.g==='domino'?'':'seme');
  ord=by?[...h].sort((a,b)=>by==='seme'?u(a)-u(b)||v(a)-v(b):v(a)-v(b)||u(a)-u(b)):[...h];return[...ord]}
-const ordBar=n=>`<div class="ord">${n>3?`<span>${S.g==='uomo'?'Riordina:':'Trascina sul tavolo, o ordina'}</span><button data-a="sort" data-v="seme">per seme</button><button data-a="sort" data-v="valore">per valore</button>`:n>0&&S.g!=='uomo'?'<span>Trascina una carta sul tavolo per giocarla</span>':''}</div>`;
-const fan=(i,n)=>{const m=i-(n-1)/2,k=Math.min(4,22/n);return`--i:${i};--r:${(m*k).toFixed(1)}deg;--y:${(m*m*k*.22).toFixed(1)}px;`};
+const ordBar=n=>{const im=store.get('tras')||['uomo','mercante'].includes(S.g);return n>3?`<div class="ord"><span>${im?'Ordina':'Trascina sul tavolo, o ordina'}</span><button data-a="sort" data-v="seme">per seme</button><button data-a="sort" data-v="valore">per valore</button></div>`:n>0&&!im?'<div class="ord"><span>Trascina una carta sul tavolo per giocarla</span></div>':'<div class="ord vuo"></div>'};
+const fan=(i,n)=>{const m=i-(n-1)/2,k=Math.min(4,22/n);return`--i:${i};--r:${(m*k).toFixed(1)}deg;--y:${(m*m*k*.15).toFixed(1)}px;`};
 const dealing=()=>{const k=S.ph!=='lobby'&&[code,S.g,S.r].join('/');if(k!==dealt){dealt=k;return true}return false};
 /* calare: la carta (o le carte scelte) lasciata sul panno viene giocata */
 const onTable=e=>{const q=document.querySelector('.tb')?.getBoundingClientRect();return!!q&&e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY-12<q.bottom};
@@ -778,7 +782,7 @@ addEventListener('pointermove',e=>{
  for(const{x}of drag.box)x.style.transform='';if(drag.before){let go=false;for(const{x}of same){if(x===drag.before)go=true;if(go)x.style.transform='translateX(16px)'}}});
 function drop(e){
  if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(d.on){d.b.dataset.moved=1;setTimeout(()=>delete d.b.dataset.moved,0);
-  if(e.type==='pointerup'&&d.tb){late=false;justDragged=Date.now();if(canDrop())putDown(d,e);else render();return}
+  if(e.type==='pointerup'&&d.tb){late=false;justDragged=Date.now();if(canDrop()){store.set('tras',1);putDown(d,e)}else render();return}
   if(e.type==='pointerup'&&(d.before||d.after)){const c=+d.b.dataset.v,o=ord.filter(x=>x!==c),i=o.indexOf(+(d.before||d.after).dataset.v);o.splice(d.before?i:i+1,0,c);ord=o;manual=true}
   late=false;justDragged=Date.now();render()}else if(late){late=false;setTimeout(render,0)}}
 let justDragged=0;addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
@@ -898,7 +902,7 @@ function table2(){
    if(N&&N<5)q+=D?`<button data-a="lay" data-v="${D.r}">Gioca ${N} × ${RANK[D.r]}</button>`:[1,2,3,4,5,6,7,8,9,10].filter(x=>!S.gone.includes(x)).map(x=>`<button data-a="lay" data-v="${x}">${RANK[x]}</button>`).join('');
    if(D)q+='<button data-a="mv" data-v="doubt">Dubito!</button>'}}
  if(err||hostOff&&!host||!q)q=my&&!q?'<p>Tocca a te</p>':say(m,false);
- const two=h.length>(sc?10:8),per=two?Math.ceil(h.length/2):h.length,W=Math.min(innerWidth,760)-(two||h.length<5?20:44),cw=Math.min(h.length>4?74:84,W/3.6,innerHeight*(two?.095:.13)),gap=per>1?Math.min(5,(W-cw)/(per-1)-cw):0;
+ const two=h.length>(sc?10:8),per=two?Math.ceil(h.length/2):h.length,W=Math.min(innerWidth,760)-(two||h.length<5?20:44),cw=Math.min(h.length>4?66:72,W/3.6,innerHeight*(two?.082:.11)),gap=per>1?Math.min(5,(W-cw)/(per-1)-cw):0;
  const old=document.querySelector('.ms')?.scrollTop||0;
  app.innerHTML=`<div id="play"><header class="bar"><h2>${GAMES[S.g].nm}</h2>${chatBtn(1)}<button data-a="score" aria-label="Punti">${ic('cup')}</button><button data-a="menu" aria-label="Menu">${ic('menu')}</button></header><main class="tb">${t}</main><div class="say ${my?'me':''}" aria-live="polite">${q}</div>${ordBar(h.length)}<div class="hd ${two?'two':''} ${deal?'deal':''}">${h.map((c,i)=>(two&&i===per?'<i style="flex-basis:100%"></i>':'')+`<button data-a="pick" data-v="${c}" aria-pressed="${sels.includes(c)}" aria-label="${nm(c)}" class="${sels.includes(c)?'sel':''} ${nu.includes(c)?'nu':''}" style="${two?`--i:${i};`:fan(i,h.length)}width:${cw}px;${i%per?`margin-left:${gap}px`:''}">${C(c)}</button>`).join('')||`<p class="note">${m<0?'Stai guardando questa partita.':'Mano vuota'}</p>`}</div></div>`;
  const ms=document.querySelector('.ms');if(ms)ms.scrollTop=old;
@@ -910,8 +914,8 @@ function tableX(){
  const V=VX[S.g]({S,m,my,sels,fresh,esc,card,fcard,nm:i=>esc(S.seats[i].nm),btn:(l,a,c='')=>`<button data-a="x" data-v='${JSON.stringify(a)}' class="${c}">${l}</button>`});
  let t='';const k0=m<0?0:1,cnt=n-k0;for(let k=k0;k<n;k++)t+=chip((o+k)%n,[(k-k0+.5)*100/cnt,1.5],cnt>3?'sm':'');
  let q=V.q||'';if(err||hostOff&&!host||sent)q=say(m,false);else if(!q)q=`<p>${S.msg?esc(S.msg):S.turn>=0?my?'Tocca a te':'Tocca a '+esc(S.seats[S.turn].nm):''}</p>`;else if(!q.startsWith('<'))q=`<p>${q}</p>`;
- let hand='';if(V.h&&m>=0){const h=V.h.sort===false?V.h.c:arrange(V.h.c),deal=dealing(),rows=V.h.flat||h.length<(S.g==='burraco'?14:11)?1:Math.max(2,Math.ceil(h.length/11)),two=rows>1,per=Math.ceil(h.length/rows),W=Math.min(innerWidth,760)-(two||h.length<5?20:46),cw=V.h.w||Math.min(h.length>4?72:84,W/3.6,innerHeight*(two?rows>2?.066:.088:.125)),gap=per>1?Math.min(5,(W-cw)/(per-1)-cw):0;sels=sels.filter(c=>h.includes(c));
-  hand=`${V.h.bar===false?`<div class="ord">${V.h.cap?`<b style="font-size:15px;color:var(--gold)">${V.h.cap}</b>`:''}</div>`:ordBar(h.length)}<div class="hd ${two?'two':''} ${V.h.flat?'flat':''} ${deal?'deal':''}" style="min-height:${V.h.min||Math.round(cw*1.6+38)}px">${h.map((c,i)=>(two&&i&&i%per===0?'<i style="flex-basis:100%"></i>':'')+`<button data-a="pick" data-v="${c}" aria-pressed="${sels.includes(c)}" aria-label="${esc(V.h.name(c))}" class="${sels.includes(c)?'sel':''} ${nu.includes(c)?'nu':''} ${my&&V.h.no&&V.h.no(c)?'no':''}" style="${two||V.h.flat?`--i:${i};`:fan(i,h.length)}width:${cw}px;${i%per&&!V.h.flat?`margin-left:${gap}px`:''}">${V.h.draw(c)}</button>`).join('')||'<p class="note">Hai finito!</p>'}</div>`}
+ let hand='';if(V.h&&m>=0){const h=V.h.sort===false?V.h.c:arrange(V.h.c),deal=dealing(),rows=V.h.flat||h.length<(S.g==='burraco'?14:11)?1:Math.max(2,Math.ceil(h.length/11)),two=rows>1,per=Math.ceil(h.length/rows),W=Math.min(innerWidth,760)-(two||h.length<5?20:46),cw=V.h.w||Math.min(h.length>4?66:72,W/3.6,innerHeight*(two?rows>2?.062:.078:.108)),gap=per>1?Math.min(5,(W-cw)/(per-1)-cw):0;sels=sels.filter(c=>h.includes(c));
+  hand=`${V.h.bar===false?`<div class="ord">${V.h.cap?`<b style="font-size:15px;color:var(--gold)">${V.h.cap}</b>`:''}</div>`:ordBar(h.length)}<div class="hd ${two?'two':''} ${V.h.flat?'flat':''} ${deal?'deal':''}" style="min-height:${V.h.min||Math.round(cw*1.6+20)}px">${h.map((c,i)=>(two&&i&&i%per===0?'<i style="flex-basis:100%"></i>':'')+`<button data-a="pick" data-v="${c}" aria-pressed="${sels.includes(c)}" aria-label="${esc(V.h.name(c))}" class="${sels.includes(c)?'sel':''} ${nu.includes(c)?'nu':''} ${my&&V.h.no&&V.h.no(c)?'no':''}" style="${two||V.h.flat?`--i:${i};`:fan(i,h.length)}width:${cw}px;${i%per&&!V.h.flat?`margin-left:${gap}px`:''}">${V.h.draw(c)}</button>`).join('')||'<p class="note">Hai finito!</p>'}</div>`}
  const old=document.querySelector('.bx')?.scrollTop||0;
  app.innerHTML=`<div id="play"><header class="bar"><h2>${GAMES[S.g].nm}</h2>${chatBtn(1)}<button data-a="score" aria-label="Punti">${ic('cup')}</button><button data-a="menu" aria-label="Menu">${ic('menu')}</button></header><main class="tb">${t}<div class="bx g-${S.g}">${V.t}</div></main><div class="say ${my?'me':''}" aria-live="polite">${q}</div>${hand||'<div style="height:10px"></div>'}</div>`;
  const bx=document.querySelector('.bx');if(bx)bx.scrollTop=old;feel(my,fresh&&S.turn!==-2)}
@@ -926,17 +930,17 @@ function table(){
  if(isTrick(S.g)){
   S.tr.forEach(([s,c],i)=>t+=at(s,card(c),(S.win===s?'win ':'')+(S.win>=0?'fly':fresh&&i===S.tr.length-1?'new':'')));
   if(S.g==='tressette'&&S.dk)t+=dkc();
-  if(S.g==='briscola')t+=`<div class="mid" ${n===2?'style="left:20%"':n===3?'style="left:17%;top:75%"':''}>${S.dk?`<div class="deck">${card(S.tc)}${S.dk>1?card(null):''}</div>`+(S.dk===1?'1 carta':S.dk+' carte'):`<svg class="sym"><use href="#s${S.ts}"/></svg>briscola`}</div>`;
+  if(S.g==='briscola')t+=`<div class="mid m${n}">${S.dk?`<div class="deck">${card(S.tc)}${S.dk>1?card(null):''}</div>`+(S.dk===1?'1 carta':S.dk+' carte'):`<svg class="sym"><use href="#s${S.ts}"/></svg>briscola`}</div>`;
   else if(S.call!=null)t+=`<div class="mid"><svg class="sym"><use href="#s${S.ts}"/></svg>${RANK[R(S.call)]}<br>almeno ${bidGoal(S.bid.b)}</div>`;
   else if(S.bid)t+=`<div class="mid" style="font-size:16px">${S.bid.s<0?'Asta aperta':`<b>${esc(S.seats[S.bid.s].nm)}</b><br>${bidText(S.bid.b)}`}</div>`}
  else if(SC(S.g)||S.g==='ruba'){const w=S.show;if(S.dk)t+=dkc();if(S.g==='ruba'&&m>=0)t+=`<div class="mymz">${S.top[m]!=null?card(S.top[m]):''}${S.cn[m]?S.cn[m]+' tue':''}</div>`;t+=`<div class="gr" ${S.g==='ruba'?`style="inset:46% 62px 3%"`:n<4?'style="inset:27% 62px 3%"':''}>${S.tb.map(c=>card(c,w&&w.t.includes(c)?'take':'').replace('style="',`style="--t:${(c*7)%9-4}deg;`)).join('')}${w?card(w.c,'pl1'):''}${!S.tb.length&&!w?'<span class="note">Tavola vuota</span>':''}</div>`}
  else S.hands.forEach((h,s)=>{if(s===m&&S.g==='cucu'&&!S.rev)return;if(!h.length||(s===m&&S.g==='sette'))return;
   t+=at(s,h.map((c,i)=>card(S.rev||s===m||(S.g==='sette'&&(i>0||S.stay[s]===2))?c:null)).join(''))});
  const h=m<0?[]:arrange(S.hands[m]),deal=dealing(),my=m>=0&&S.turn===m&&!S.w&&!sent,L=my&&isTrick(S.g)&&S.ph==='play'?legal(S,m):h,can=isTrick(S.g)||SC(S.g)||S.g==='ruba';
- const W=Math.min(innerWidth,760)-(h.length>4?48:20),cw=Math.min(h.length>4?76:88,W/3.6,innerHeight*.13),gap=h.length>1?Math.min(6,(W-cw)/(h.length-1)-cw):0;
+ const W=Math.min(innerWidth,760)-(h.length>4?48:20),cw=Math.min(h.length>4?68:74,W/3.6,innerHeight*.11),gap=h.length>1?Math.min(6,(W-cw)/(h.length-1)-cw):0;
  app.innerHTML=`<div id="play"><header class="bar"><h2>${esc(G.nm)}</h2>${chatBtn(1)}<button data-a="score" aria-label="Punti">${ic('cup')}</button><button data-a="menu" aria-label="Menu">${ic('menu')}</button></header>
  <main class="tb">${t}</main><div class="say ${my?'me':''}" aria-live="polite">${say(m,my)}</div>${ordBar(can?h.length:0)}
- <div class="hd ${deal?'deal':''}" style="min-height:${Math.round(cw*1.6+38)}px">${h.length?h.map((c,i)=>`<button ${can?`data-a="card" data-v="${c}"`:'disabled'} class="${sel===c?'sel':''} ${L.includes(c)?'':'no'} ${nu.includes(c)?'nu':''}" style="${fan(i,h.length)}width:${cw}px;${i?`margin-left:${gap}px`:''}${can?'':';opacity:1'}" aria-label="${cname(c)}">${card(c)}</button>`).join(''):`<p class="note">${m<0?'Stai guardando questa partita.':S.g==='cucu'&&S.sc[m]<=0?'Hai finito le vite: guarda gli altri.':''}</p>`}</div></div>`;
+ <div class="hd ${deal?'deal':''}" style="min-height:${Math.round(cw*1.6+20)}px">${h.length?h.map((c,i)=>`<button ${can?`data-a="card" data-v="${c}"`:'disabled'} class="${sel===c?'sel':''} ${L.includes(c)?'':'no'} ${nu.includes(c)?'nu':''}" style="${fan(i,h.length)}width:${cw}px;${i?`margin-left:${gap}px`:''}${can?'':';opacity:1'}" aria-label="${cname(c)}">${card(c)}</button>`).join(''):`<p class="note">${m<0?'Stai guardando questa partita.':S.g==='cucu'&&S.sc[m]<=0?'Hai finito le vite: guarda gli altri.':''}</p>`}</div></div>`;
  feel(my,fresh)}
 const dkc=()=>`<div class="dkc">${card(null)}${S.dk}</div>`;
 let was=false;
