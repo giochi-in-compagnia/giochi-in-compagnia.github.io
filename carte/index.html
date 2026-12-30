@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="color-scheme" content="only dark"><meta name="darkreader-lock">
 <title>Carte in compagnia</title>
 <meta name="claude:search" content="Tavolo di carte italiane multigiocatore da 2 a 6 persone, ognuna dal proprio telefono. Si crea un tavolo, si passa il codice e si gioca a briscola, briscola chiamata, scopa, tressette, tressette a perdere, cucù, sette e mezzo, scala 40, dubito, rubamazzo, presidente, ramino, dadi, tombola, domino, dama, reversi, battaglia navale, burraco, poker con fiches finte e scacchi; i posti vuoti li gioca il computer. Tavolo di legno con panno a scelta, avatar da comporre con cappelli, baffi e occhiali, chat con emoji, carte napoletane e francesi disegnate che si trascinano in mano. Italian card games, multiplayer party game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -970,7 +970,7 @@ function rules(g){const G=GAMES[g];openSheet(`<h2>${G.nm}</h2><ul>${G.rules.map(
 const A={
  create:()=>create(false),solo:()=>create(true),join:()=>join($('code').value),rejoin:()=>join(store.get('last').code),resume,
  async share(){if(inClaude){try{await navigator.clipboard.writeText(code);openSheet(`<h2>Codice copiato</h2><p class="big">${esc(code)}</p><button data-a="close">Chiudi</button>`)}catch{openSheet(`<h2>Il codice</h2><p class="big">${esc(code)}</p><button data-a="close">Chiudi</button>`)}return}
-  const web=location.protocol.startsWith('http'),u=location.href.split('#')[0].split('?')[0]+'#'+code;let q='';if(web)try{if(!window.qrcode)await script('lib/qrcode.js');const z=window.qrcode(0,'M');z.addData(u);z.make();q=`<div class="qr">${z.createSvgTag({cellSize:4,margin:0,scalable:true})}</div><p class="note" style="text-align:center">Chi è vicino a te inquadra il codice con la fotocamera.</p>`}catch(e){console.warn(e)}
+  const web=location.protocol.startsWith('http'),u=location.href.split('#')[0].split('?')[0]+'#'+code;let q='';if(web)try{if(!window.qrcode)await script('lib/qrcode.js');const z=window.qrcode(0,'M');z.addData(u);z.make();q=`<div class="qr">${z.createSvgTag({cellSize:4,margin:16,scalable:true})}</div><p class="note" style="text-align:center">Chi è vicino a te inquadra il codice con la fotocamera.</p>`}catch(e){console.warn(e)}
   openSheet(`<h2>Invita al tavolo</h2>${q}<p class="big" style="text-align:center">${esc(code)}</p>${web?`${navigator.share?'<button class="go" data-a="sharelink">Manda il link</button>':''}<button data-a="copylink">Copia il link</button>`:''}<button data-a="close">Chiudi</button>`)},
  link(){return'Giochiamo a carte! Entra al tavolo '+code+': '+location.href.split('#')[0].split('?')[0]+'#'+code},
  async sharelink(){try{await navigator.share({text:A.link()})}catch{}},async copylink(){let ok=true;try{await navigator.clipboard.writeText(A.link())}catch{ok=false}openSheet(`<h2>${ok?'Link copiato':'Copia questo testo'}</h2><p style="overflow-wrap:anywhere;user-select:all">${esc(A.link())}</p><button data-a="close">Chiudi</button>`)},

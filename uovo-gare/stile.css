@@ -49,3 +49,6 @@ button{transition:transform .12s cubic-bezier(.3,1.6,.5,1),box-shadow .12s,filte
 /* menu su schermi bassi: piu compatto, e se non basta scorre */
 #mb{max-height:100%;overflow:hidden auto;scrollbar-width:none}#mb::-webkit-scrollbar{display:none}
 @media(max-height:780px) and (min-width:761px){#mb{gap:14px;padding-block:14px}#home .logo{font-size:clamp(40px,9vh,72px);margin-bottom:8px}#vm{gap:9px}#vm button{min-height:50px;padding-block:5px;font-size:21px}#vm button.pr{min-height:60px;font-size:26px}#vm small{font-size:13px;margin-top:1px}#vm .ic{width:36px;height:36px}}
+/* finestra Telefoni in verticale: sta tutta nello schermo */
+@media(orientation:portrait) and (max-width:760px){.sala{gap:10px}.qr{width:min(256px,31vh);margin:auto}#ov>div.menu{padding:14px 16px!important;gap:9px!important}}
+.qr{padding:2px;overflow:hidden}
