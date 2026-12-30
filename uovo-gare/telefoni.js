@@ -17,6 +17,7 @@ const TEL = (() => {
       const id = o.da; if (!/^[a-z0-9]{6,20}$/.test(id)) return; let t = T[id], nuovo = false;
       if (!t) { if (Object.keys(T).length > 24) return; t = T[id] = { id, nm: '', pl: '', ver: 0, r: -1, inv: 0 }; nuovo = true; }
       const era = Date.now() - (t.t || 0) > 16000; t.t = Date.now(); const n0 = nome(o.nm); if (n0 && n0 !== t.nm && n0 !== t.grezzo) { t.grezzo = n0; let n = n0, k = 2; while (vivi().some(x => x !== t && pari(x.nm, n))) n = n0.slice(0, 12) + ' ' + k++; t.nm = n; nuovo = true; } if (typeof o.r === 'number') t.r = o.r;
+      const se = Array.isArray(o.s) ? o.s.slice(0, 3).map(x => x ? 1 : 0) : null; if (se && String(se) !== String(t.sens)) { t.sens = se; cambio(); }
       if (nuovo || era) { cambio(t); if (t.vista) spedisci(t); }
       if (o.a && o.a.v === t.ver && t.cb && t.fatto !== o.a.n) { t.fatto = o.a.n; t.risposto = t.ver; try { t.cb(o.a, t); } catch (e) { console.warn(e); } }
       if (o.k && t.vista && o.k.g === t.vista.gid && t.tap) { const c = Math.min(9999, +o.k.c || 0); if (c > t.conta) { const d = Math.min(14, c - t.conta); t.conta = c; t.tap(d, t); } }

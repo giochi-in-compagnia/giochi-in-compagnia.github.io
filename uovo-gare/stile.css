@@ -52,3 +52,5 @@ button{transition:transform .12s cubic-bezier(.3,1.6,.5,1),box-shadow .12s,filte
 /* finestra Telefoni in verticale: sta tutta nello schermo */
 @media(orientation:portrait) and (max-width:760px){.sala{gap:10px}.qr{width:min(256px,31vh);margin:auto}#ov>div.menu{padding:14px 16px!important;gap:9px!important}}
 .qr{padding:2px;overflow:hidden}
+.pm{flex-direction:column;align-items:center;line-height:1.15}.pm small{display:block;font:700 13px/1.2 Nunito,sans-serif;opacity:.85}.pm:has(.ko){background:#ffd21f!important;color:#2a2140!important}.pm .ko{color:#2a2140!important;opacity:1}
+#sale .cre{margin:12px auto 0;text-align:center}
