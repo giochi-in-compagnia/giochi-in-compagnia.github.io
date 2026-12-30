@@ -265,6 +265,7 @@ th:first-child,td:first-child{text-align:left}td:last-child{font-weight:800;colo
 .bd .bk,.g-scacchi .bd .bk{background-image:url(img/venature.webp);background-size:210px}.bd .wh{background-image:linear-gradient(#f3e2beb8,#f3e2beb8),url(img/venature.webp);background-size:210px}.g-scacchi .bd .wh{background-image:linear-gradient(#f1ecd6b8,#f1ecd6b8),url(img/venature.webp)}.bd :nth-child(3n){background-position:70px 40px}.bd :nth-child(5n+1){background-position:20px 120px}.bd :nth-child(7n+2){background-position:150px 85px}
 .g-scacchi .bd .la{background-image:linear-gradient(#f7bd3a8c,#f7bd3a8c),url(img/venature.webp)}.g-reversi .bd button{background-image:url(img/panno.webp);background-size:160px}.bd{box-shadow:0 0 0 7px #6b3c1d,inset 0 0 0 1px #0006,0 0 0 8px #1d0c04,0 12px 22px #000a}.g-fila .bd{background:linear-gradient(135deg,#3b86d6,#1d5fa8 45%,#154681)}
 .solo{min-height:60px;font-size:19px;font-weight:800;line-height:1.2;border:2px solid var(--gold)}.solo small{display:block;font-size:13px;font-weight:500;opacity:.85;margin-top:2px}
+.tb.giu::after{box-shadow:inset 0 0 0 1px #ffcf9330,inset 0 0 0 15px #f7bd3a66,inset 0 0 60px #f7bd3a70}
 </style>
 
 <div id="room"></div>
@@ -735,19 +736,32 @@ function arrange(h){
  if(manual){ord=ord.filter(c=>h.includes(c));for(const c of h)if(!ord.includes(c))ord.push(c);return[...ord]}
  const F=SK(S.g)||S.g==='otto'||S.g==='pres'||S.g==='burraco',u=S.g==='burraco'?(c=>bw(c)?9:fu(c)):F?c=>jol(c)?9:fu(c):U,O=isTrick(S.g)?(S.g==='briscola'||S.g==='chiamata'?BO:TO):null,v=S.g==='pres'?PO:S.g==='burraco'?(c=>bw(c)?90+fr(c)%13+(jol(c)?9:0):fr(c)):F?c=>jol(c)?99:fr(c):O?c=>O.indexOf(R(c)):R,by=sortBy||(S.g==='dubito'||S.g==='pres'?'valore':S.g==='briscola'||S.g==='sette'||S.g==='domino'?'':'seme');
  ord=by?[...h].sort((a,b)=>by==='seme'?u(a)-u(b)||v(a)-v(b):v(a)-v(b)||u(a)-u(b)):[...h];return[...ord]}
-const ordBar=n=>`<div class="ord">${n>3?'<span>Trascina le carte, oppure</span><button data-a="sort" data-v="seme">per seme</button><button data-a="sort" data-v="valore">per valore</button>':n>1?'<span>Trascina le carte per spostarle</span>':''}</div>`;
+const ordBar=n=>`<div class="ord">${n>3?`<span>${S.g==='uomo'?'Riordina:':'Trascina sul tavolo, o ordina'}</span><button data-a="sort" data-v="seme">per seme</button><button data-a="sort" data-v="valore">per valore</button>`:n>0&&S.g!=='uomo'?'<span>Trascina una carta sul tavolo per giocarla</span>':''}</div>`;
 const fan=(i,n)=>{const m=i-(n-1)/2,k=Math.min(4,22/n);return`--i:${i};--r:${(m*k).toFixed(1)}deg;--y:${(m*m*k*.22).toFixed(1)}px;`};
 const dealing=()=>{const k=S.ph!=='lobby'&&[code,S.g,S.r].join('/');if(k!==dealt){dealt=k;return true}return false};
+/* calare: la carta (o le carte scelte) lasciata sul panno viene giocata */
+const onTable=e=>{const q=document.querySelector('.tb')?.getBoundingClientRect();return!!q&&e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY-12<q.bottom};
+const canDrop=()=>S.turn===mine()&&!S.w&&!sent&&S.ph==='play'&&!['uomo','poker','cucu','sette'].includes(S.g);
+function putDown(d,e){
+ const c=+d.b.dataset.v;if(d.b.dataset.a==='card'){sel=c;A.playsel();if(sel!=null&&!sheetFor){sel=null;render()}return}
+ sels=d.g.map(x=>+x.dataset.v);render();
+ const kind=b=>{if(b.dataset.a!=='x')return b.dataset.a;try{return JSON.parse(b.dataset.v).t||''}catch{return''}},say=[...document.querySelectorAll('.say button[data-a]')],go=b=>A[b.dataset.a](b.dataset.v);
+ const m=document.elementFromPoint(e.clientX,e.clientY)?.closest('.tb button');if(m&&!m.disabled&&kind(m)==='att')return go(m);
+ const near=[...document.querySelectorAll('.tb .pile button,.tb .pile2 button')].some(b=>{const q=b.getBoundingClientRect();return e.clientX>q.left-24&&e.clientX<q.right+24&&e.clientY>q.top-30&&e.clientY<q.bottom+24}),out=say.find(b=>kind(b)==='disc');
+ if(out){if(near)go(out);return}
+ const ok=say.filter(b=>['lay','lay1','stage','play','meld'].includes(kind(b)));if(ok.length===1)go(ok[0])}
 const cardsIn=()=>[...document.querySelectorAll('.hd button[data-v]')];
 addEventListener('pointerdown',e=>{const b=e.target.closest('.hd button[data-a]');if(b&&e.isPrimary&&e.button===0)drag={b,x:e.clientX,y:e.clientY,id:e.pointerId,on:false}});
 addEventListener('pointermove',e=>{
- if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.on){if(Math.hypot(dx,dy)<9)return;drag.on=true;drag.b.classList.add('drag');document.querySelector('.hd').classList.remove('deal');drag.box=cardsIn().filter(x=>x!==drag.b).map(x=>({x,r:x.getBoundingClientRect()}))}
- drag.b.style.transform=`translate(${dx}px,${dy-14}px) scale(1.06)`;
+ if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.on){if(Math.hypot(dx,dy)<9)return;drag.on=true;{const v=+drag.b.dataset.v;drag.g=drag.b.dataset.a==='pick'&&sels.length>1&&sels.includes(v)?cardsIn().filter(x=>sels.includes(+x.dataset.v)):[drag.b]}drag.g.forEach(x=>x.classList.add('drag'));document.querySelector('.hd').classList.remove('deal');drag.box=cardsIn().filter(x=>!drag.g.includes(x)).map(x=>({x,r:x.getBoundingClientRect()}))}
+ drag.g.forEach(x=>x.style.transform=`translate(${dx}px,${dy-14}px) scale(1.06)`);
+ drag.tb=onTable(e);document.querySelector('.tb')?.classList.toggle('giu',drag.tb&&canDrop());if(drag.tb){drag.before=drag.after=null;for(const{x}of drag.box)x.style.transform='';return}
  let row=null,bd=1e9;for(const{r}of drag.box){const d=Math.abs(r.top+r.height/2-e.clientY);if(d<bd){bd=d;row=r.top+r.height/2}}
  const same=drag.box.filter(({r})=>Math.abs(r.top+r.height/2-row)<r.height*.5);drag.before=(same.find(({r})=>r.left+Math.min(18,r.width/2)>e.clientX)||{}).x||null;drag.after=drag.before?null:(same[same.length-1]||{}).x;
  for(const{x}of drag.box)x.style.transform='';if(drag.before){let go=false;for(const{x}of same){if(x===drag.before)go=true;if(go)x.style.transform='translateX(16px)'}}});
 function drop(e){
  if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(d.on){d.b.dataset.moved=1;setTimeout(()=>delete d.b.dataset.moved,0);
+  if(e.type==='pointerup'&&d.tb){late=false;justDragged=Date.now();if(canDrop())putDown(d,e);else render();return}
   if(e.type==='pointerup'&&(d.before||d.after)){const c=+d.b.dataset.v,o=ord.filter(x=>x!==c),i=o.indexOf(+(d.before||d.after).dataset.v);o.splice(d.before?i:i+1,0,c);ord=o;manual=true}
   late=false;justDragged=Date.now();render()}else if(late){late=false;setTimeout(render,0)}}
 let justDragged=0;addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
