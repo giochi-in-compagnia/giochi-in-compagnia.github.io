@@ -285,6 +285,7 @@ th:first-child,td:first-child{text-align:left}td:last-child{font-weight:800;colo
 .hd{padding:10px 8px 13px;min-height:90px}.hd.two{padding-top:10px}.ord{min-height:20px;padding-top:2px}.ord button{min-height:32px}.ord.vuo{min-height:0;padding:0}
 #play{height:calc(100% + max(0px,env(safe-area-inset-bottom) - 14px))}
 .m2{left:20%}.m3{left:17%;top:75%}.m4{left:17%;top:14%}.m5{top:61%}.m6{top:65%}.m5 .cd,.m6 .cd{width:clamp(28px,min(8.5vw,4.6vh),46px)}
+.tit{flex:1;min-width:0}.io{display:block;font-size:15px;font-weight:700;line-height:1.2;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.io .pdi{vertical-align:middle;margin-right:4px}
 </style>
 
 <div id="room"></div>
@@ -904,7 +905,7 @@ function table2(){
  if(err||hostOff&&!host||!q)q=my&&!q?'<p>Tocca a te</p>':say(m,false);
  const two=h.length>(sc?10:8),per=two?Math.ceil(h.length/2):h.length,W=Math.min(innerWidth,760)-(two||h.length<5?20:44),cw=Math.min(h.length>4?66:72,W/3.6,innerHeight*(two?.082:.11)),gap=per>1?Math.min(5,(W-cw)/(per-1)-cw):0;
  const old=document.querySelector('.ms')?.scrollTop||0;
- app.innerHTML=`<div id="play"><header class="bar"><h2>${GAMES[S.g].nm}</h2>${chatBtn(1)}<button data-a="score" aria-label="Punti">${ic('cup')}</button><button data-a="menu" aria-label="Menu">${ic('menu')}</button></header><main class="tb">${t}</main><div class="say ${my?'me':''}" aria-live="polite">${q}</div>${ordBar(h.length)}<div class="hd ${two?'two':''} ${deal?'deal':''}">${h.map((c,i)=>(two&&i===per?'<i style="flex-basis:100%"></i>':'')+`<button data-a="pick" data-v="${c}" aria-pressed="${sels.includes(c)}" aria-label="${nm(c)}" class="${sels.includes(c)?'sel':''} ${nu.includes(c)?'nu':''}" style="${two?`--i:${i};`:fan(i,h.length)}width:${cw}px;${i%per?`margin-left:${gap}px`:''}">${C(c)}</button>`).join('')||`<p class="note">${m<0?'Stai guardando questa partita.':'Mano vuota'}</p>`}</div></div>`;
+ app.innerHTML=`<div id="play"><header class="bar"><div class="tit"><h2>${GAMES[S.g].nm}</h2>${io()}</div>${chatBtn(1)}<button data-a="score" aria-label="Punti">${ic('cup')}</button><button data-a="menu" aria-label="Menu">${ic('menu')}</button></header><main class="tb">${t}</main><div class="say ${my?'me':''}" aria-live="polite">${q}</div>${ordBar(h.length)}<div class="hd ${two?'two':''} ${deal?'deal':''}">${h.map((c,i)=>(two&&i===per?'<i style="flex-basis:100%"></i>':'')+`<button data-a="pick" data-v="${c}" aria-pressed="${sels.includes(c)}" aria-label="${nm(c)}" class="${sels.includes(c)?'sel':''} ${nu.includes(c)?'nu':''}" style="${two?`--i:${i};`:fan(i,h.length)}width:${cw}px;${i%per?`margin-left:${gap}px`:''}">${C(c)}</button>`).join('')||`<p class="note">${m<0?'Stai guardando questa partita.':'Mano vuota'}</p>`}</div></div>`;
  const ms=document.querySelector('.ms');if(ms)ms.scrollTop=old;
  feel(my,fresh)}
 /* Giochi aggiunti: la vista viene da altri-vista.js, la cornice è questa */
@@ -917,7 +918,7 @@ function tableX(){
  let hand='';if(V.h&&m>=0){const h=V.h.sort===false?V.h.c:arrange(V.h.c),deal=dealing(),rows=V.h.flat||h.length<(S.g==='burraco'?14:11)?1:Math.max(2,Math.ceil(h.length/11)),two=rows>1,per=Math.ceil(h.length/rows),W=Math.min(innerWidth,760)-(two||h.length<5?20:46),cw=V.h.w||Math.min(h.length>4?66:72,W/3.6,innerHeight*(two?rows>2?.062:.078:.108)),gap=per>1?Math.min(5,(W-cw)/(per-1)-cw):0;sels=sels.filter(c=>h.includes(c));
   hand=`${V.h.bar===false?`<div class="ord">${V.h.cap?`<b style="font-size:15px;color:var(--gold)">${V.h.cap}</b>`:''}</div>`:ordBar(h.length)}<div class="hd ${two?'two':''} ${V.h.flat?'flat':''} ${deal?'deal':''}" style="min-height:${V.h.min||Math.round(cw*1.6+20)}px">${h.map((c,i)=>(two&&i&&i%per===0?'<i style="flex-basis:100%"></i>':'')+`<button data-a="pick" data-v="${c}" aria-pressed="${sels.includes(c)}" aria-label="${esc(V.h.name(c))}" class="${sels.includes(c)?'sel':''} ${nu.includes(c)?'nu':''} ${my&&V.h.no&&V.h.no(c)?'no':''}" style="${two||V.h.flat?`--i:${i};`:fan(i,h.length)}width:${cw}px;${i%per&&!V.h.flat?`margin-left:${gap}px`:''}">${V.h.draw(c)}</button>`).join('')||'<p class="note">Hai finito!</p>'}</div>`}
  const old=document.querySelector('.bx')?.scrollTop||0;
- app.innerHTML=`<div id="play"><header class="bar"><h2>${GAMES[S.g].nm}</h2>${chatBtn(1)}<button data-a="score" aria-label="Punti">${ic('cup')}</button><button data-a="menu" aria-label="Menu">${ic('menu')}</button></header><main class="tb">${t}<div class="bx g-${S.g}">${V.t}</div></main><div class="say ${my?'me':''}" aria-live="polite">${q}</div>${hand||'<div style="height:10px"></div>'}</div>`;
+ app.innerHTML=`<div id="play"><header class="bar"><div class="tit"><h2>${GAMES[S.g].nm}</h2>${io()}</div>${chatBtn(1)}<button data-a="score" aria-label="Punti">${ic('cup')}</button><button data-a="menu" aria-label="Menu">${ic('menu')}</button></header><main class="tb">${t}<div class="bx g-${S.g}">${V.t}</div></main><div class="say ${my?'me':''}" aria-live="polite">${q}</div>${hand||'<div style="height:10px"></div>'}</div>`;
  const bx=document.querySelector('.bx');if(bx)bx.scrollTop=old;feel(my,fresh&&S.turn!==-2)}
 let selV=-1;
 function table(){
@@ -938,15 +939,15 @@ function table(){
   t+=at(s,h.map((c,i)=>card(S.rev||s===m||(S.g==='sette'&&(i>0||S.stay[s]===2))?c:null)).join(''))});
  const h=m<0?[]:arrange(S.hands[m]),deal=dealing(),my=m>=0&&S.turn===m&&!S.w&&!sent,L=my&&isTrick(S.g)&&S.ph==='play'?legal(S,m):h,can=isTrick(S.g)||SC(S.g)||S.g==='ruba';
  const W=Math.min(innerWidth,760)-(h.length>4?48:20),cw=Math.min(h.length>4?68:74,W/3.6,innerHeight*.11),gap=h.length>1?Math.min(6,(W-cw)/(h.length-1)-cw):0;
- app.innerHTML=`<div id="play"><header class="bar"><h2>${esc(G.nm)}</h2>${chatBtn(1)}<button data-a="score" aria-label="Punti">${ic('cup')}</button><button data-a="menu" aria-label="Menu">${ic('menu')}</button></header>
+ app.innerHTML=`<div id="play"><header class="bar"><div class="tit"><h2>${esc(G.nm)}</h2>${io()}</div>${chatBtn(1)}<button data-a="score" aria-label="Punti">${ic('cup')}</button><button data-a="menu" aria-label="Menu">${ic('menu')}</button></header>
  <main class="tb">${t}</main><div class="say ${my?'me':''}" aria-live="polite">${say(m,my)}</div>${ordBar(can?h.length:0)}
  <div class="hd ${deal?'deal':''}" style="min-height:${Math.round(cw*1.6+20)}px">${h.length?h.map((c,i)=>`<button ${can?`data-a="card" data-v="${c}"`:'disabled'} class="${sel===c?'sel':''} ${L.includes(c)?'':'no'} ${nu.includes(c)?'nu':''}" style="${fan(i,h.length)}width:${cw}px;${i?`margin-left:${gap}px`:''}${can?'':';opacity:1'}" aria-label="${cname(c)}">${card(c)}</button>`).join(''):`<p class="note">${m<0?'Stai guardando questa partita.':S.g==='cucu'&&S.sc[m]<=0?'Hai finito le vite: guarda gli altri.':''}</p>`}</div></div>`;
  feel(my,fresh)}
 const dkc=()=>`<div class="dkc">${card(null)}${S.dk}</div>`;
 let was=false;
 function feel(my,fresh){if(fresh&&(S.tr&&S.tr.length||S.show||S.dec||SK(S.g)||EX[S.g]))sound('card');if(my&&!was){try{navigator.vibrate?.(60)}catch{}sound('turn')}was=my}
-function chip(s,p,cl=''){
- const q=S.seats[s],now=S.turn===s||(S.show&&S.show.s===s);let i='';
+/* quello che gli altri leggono sotto il proprio nome: punti, prese, vite... */
+function stato(s){let i='';
  if(S.g==='cucu')i=S.sc[s]>0?S.sc[s]+(S.sc[s]===1?' vita':' vite'):'fuori';
  else if(S.g==='sette')i=S.d===s?'banco':['',' sta','sballa'][S.stay[s]]||S.sc[s]+' p.';
  else if(EX[S.g])i=VX.chip(S,s);
@@ -956,6 +957,11 @@ function chip(s,p,cl=''){
  else if(S.ph==='bid')i=S.bid.out.includes(s)?'passo':S.bid.s===s?bidText(S.bid.b):'';
  else if(S.call!=null&&(s===S.bid.s||s===S.par))i=s===S.bid.s?'chiama':'socio';
  else i=S.tk[s]+(S.tk[s]===1?' presa':' prese');
+ return i}
+/* i miei punti, sotto il nome del gioco. Il numero di carte in mano si vede gia */
+function io(){const m=mine();if(m<0)return'';let i=stato(m).replace(/<br>/g,' · ').replace(/ · &nbsp;|&nbsp;/g,'').trim();if(/^\d+ (cart|tesser)[^·]*$/.test(i)&&S.g!=='ruba')i='';if(S.g==='mila')i+=' su '+S.goal;if(S.g==='sette')i=S.sc[m]+(S.sc[m]===1?' punto':' punti');i=i.replace(' mon.',' monete');return i?`<small class="io">Tu: ${i}</small>`:''}
+function chip(s,p,cl=''){
+ const q=S.seats[s],now=S.turn===s||(S.show&&S.show.s===s),i=stato(s);
  return`<button class="st ${cl} ${now?'now':''} ${q.off?'off':''}" style="left:${p[0]}%;top:${p[1]}%" data-a="seat" data-v="${s}">${avatar(q.av,s%S.T)}<b>${esc(q.nm)}</b><small>${q.off&&!q.b?'scollegato':q.b||!q.p?(i||'computer'):i||'&nbsp;'}</small>${S.g==='ruba'&&S.top[s]!=null?`<span class="mz">${card(S.top[s],S.show&&S.show.m===s?'hot':'')}</span>`:''}</button>`}
 function bidText(b){return RANK[bidRank(b)]+(b>9?' a '+bidGoal(b):'')}
 function say(m,my){
