@@ -3,7 +3,7 @@ const TEL = (() => {
   const T = {}, AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let rete = null, code = '', vn = Date.now(), cambio = () => {}, collegato = false, fermo = null, sosp = null;
   const nome = s => String(s || '').replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 14), pari = (a, b) => nome(a).toLowerCase() === nome(b).toLowerCase();
   const vivi = () => Object.values(T).filter(t => Date.now() - t.t < 16000);
-  const spedisci = t => { t.inv = Date.now(); rete && rete.manda('t/' + t.id, { v: t.ver, w: t.vista ? { ...t.vista, ms: t.vista.fine ? Math.max(0, t.vista.fine - Date.now()) : undefined, fine: undefined } : null, pl: t.pl || '' }); };
+  const spedisci = t => { t.inv = Date.now(); rete && rete.manda('t/' + t.id, { v: t.ver, w: t.vista ? { ...t.vista, ms: t.vista.fine ? Math.max(0, t.vista.fine - Date.now()) : undefined, fine: undefined } : null, pl: t.pl || '', po: api.posto && t.pl ? api.posto(t) : '' }); };
   const api = {
     T, vivi, nome, get code() { return code; }, get collegato() { return collegato; }, su: f => cambio = f,
     attivo: () => !!rete && vivi().length > 0,
