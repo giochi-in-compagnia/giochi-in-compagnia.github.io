@@ -10,19 +10,19 @@ Object.assign(GAMES,{
  yam:{cat:'dadi',nm:'Cinque dadi',sub:'Tris, full, scale e cinquina',n:[2,3,4,5,6],goal:[1,2,3],gl:'partite vinte',rules:['A turno tiri cinque dadi fino a tre volte, tenendo ogni volta quelli che vuoi.','Poi segni il risultato in una casella libera del tuo foglio. Se non va bene da nessuna parte, segni zero.','Da Uno a Sei si sommano i dadi di quel valore: con almeno 63 punti in totale ne prendi 35 in più.','Tris, Poker e Libera valgono la somma dei dadi. Full 25, Scala corta 30, Scala lunga 40, Cinque uguali 50.','Riempite le 13 caselle, vince chi ha più punti.']},
  mila:{cat:'dadi',nm:'Diecimila',sub:'Rischi ancora o ti fermi?',n:[2,3,4,5,6],goal:[3000,5000,10000],gl:'punti',rules:['Tiri sei dadi. A ogni tiro metti da parte almeno un dado che fa punti, poi ritiri gli altri oppure ti fermi e incassi.','Uno vale 100, Cinque vale 50. Tris: valore per 100, tre Uno 1000. Ogni dado uguale in più raddoppia il tris.','Scala da 1 a 6: 1500. Tre coppie: 750.','Se un tiro non fa punti, perdi tutto quello accumulato nel turno.','Se tutti e sei i dadi fanno punti, li ritiri tutti.','Vince il primo che incassa abbastanza da arrivare al traguardo.']},
  bugia:{cat:'dadi',nm:'Dadi bugiardi',sub:'Bluff con i dadi nascosti',n:[2,3,4,5,6],goal:[1,2,3],gl:'partite vinte',rules:['Cinque dadi a testa, visibili solo a te. Si scommette su quanti dadi di un valore ci sono in tutto il tavolo.','Gli Uno sono jolly e contano per ogni valore.','Ogni scommessa deve salire: più dadi, oppure lo stesso numero di dadi con un valore più alto.','Se non ci credi dici «Dubito» e si scoprono tutti. Se la scommessa era giusta perde un dado chi ha dubitato, altrimenti chi l’ha fatta.','Chi finisce i dadi è fuori. Vince l’ultimo che resta.']},
- tombola:{cat:'tavolo',nm:'Tombola',sub:'Due cartelle a testa, con la smorfia',n:[2,3,4,5,6],goal:[10,25,50],gl:'punti',rules:['Due cartelle a testa. I numeri escono da soli e si segnano da soli: tu fai il tifo.','Premi: ambo 1 punto, terno 2, quaterna 3, cinquina 4, tombola 10.','Ambo, terno, quaterna e cinquina valgono sulla stessa riga. Se vincete insieme, prendete il premio tutti.','La mano finisce con la tombola.']},
+ tombola:{cat:'tavolo',nm:'Tombola',sub:'Con montepremi e tabellone a turno',n:[2,3,4,5,6],goal:[1,3,6],gl:'giri',rules:['Chi crea il tavolo sceglie quanto vale una cartella. A ogni giro ognuno decide quante prenderne, da nessuna a 6.','I soldi di tutte le cartelle fanno il montepremi, che si divide tra ambo, terno, quaterna, cinquina e tombola.','Uno alla volta tiene il tabellone ed estrae i numeri, giocando anche con le sue cartelle. Al giro dopo tocca a un altro. I numeri si segnano da soli.','Ambo, terno, quaterna e cinquina valgono sulla stessa riga, ma una riga non può vincere due premi di fila: chi ha fatto ambo su una riga deve fare terno su un’altra. La tombola vale sempre.','Se vincete insieme, il premio si divide.','Alla fine l’app dice chi deve dare quanto a chi: i soldi veri ve li scambiate voi.']},
  domino:{cat:'tavolo',nm:'Domino',sub:'Attacca le tessere uguali',n:[2,3,4],goal:[50,100,150],gl:'punti',rules:['28 tessere, 7 a testa. Si attacca una tessera a una delle due estremità, con lo stesso numero.','Se non puoi giocare peschi finché trovi una tessera buona. Finito il mazzo, passi.','Chi finisce le tessere prende i punti rimasti in mano agli altri.','Se nessuno può più giocare, vince chi ha meno punti in mano e prende quelli degli altri, tolti i suoi.']},
  fila:{cat:'tavolo',nm:'Quattro in fila',sub:'Quattro gettoni allineati',n:[2],goal:[1,3,5],gl:'partite vinte',rules:['A turno fai cadere un gettone in una colonna.','Vince chi ne mette quattro in fila: orizzontale, verticale o diagonale.','Se la griglia si riempie è parità e non segna nessuno.']},
  dama:{cat:'tavolo',nm:'Dama italiana',sub:'Con le regole della dama vera',n:[2],goal:[1,3,5],gl:'partite vinte',rules:['Le pedine muovono in diagonale in avanti di una casella. In fondo diventano dame, che muovono di una casella anche indietro.','Mangiare è obbligatorio, e bisogna scegliere la presa che mangia più pezzi.','A parità di pezzi, si mangia con la dama se si può, e poi scegliendo la presa che prende più dame.','La pedina non può mangiare la dama.','Perde chi resta senza pezzi o senza mosse. Dopo 40 mosse a testa senza prese né pedine mosse è patta.']},
  reversi:{cat:'tavolo',nm:'Reversi',sub:'Gira le pedine dell’altro',n:[2],goal:[1,3,5],gl:'partite vinte',rules:['Metti una pedina in modo da chiudere tra due tue una o più pedine avversarie in linea: diventano tutte tue.','Se non puoi girarne nessuna, salti il turno.','Quando nessuno può più muovere, vince chi ha più pedine.']},
- nave:{cat:'tavolo',nm:'Battaglia navale',sub:'Colpito e affondato',n:[2],goal:[1,3,5],gl:'partite vinte',rules:['Ognuno ha 5 navi da 5, 4, 3, 3 e 2 caselle, messe a caso e mai attaccate tra loro.','A turno spari in una casella. Se colpisci, spari ancora.','Vince chi affonda tutta la flotta avversaria.']}
+ nave:{cat:'tavolo',nm:'Battaglia navale',sub:'Colpito e affondato',n:[2],goal:[1,3,5],gl:'partite vinte',rules:['Ognuno ha 5 navi da 5, 4, 3, 3 e 2 caselle.','Prima di cominciare le metti dove vuoi: trascinale, e tocca quella scelta per girarla. Non possono toccarsi, nemmeno in diagonale.','A turno spari in una casella. Se colpisci, spari ancora.','Vince chi affonda tutta la flotta avversaria.']}
 });
 const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b, sum=a=>a.reduce((x,y)=>x+y,0), roll=n=>Array.from({length:n},()=>1+rnd(6));
 /* chiusura della mano: d = punti guadagnati; wn = vincitori della partita, se già decisi */
 function done(Q,cols,rows,d,note='',wn){
  const S=Q.S;S.turn=-1;S.w=0;S.ph='res';S.sc=S.sc.map((x,i)=>x+d[i]);S.res={cols,rows,d,note};
  const mx=Math.max(...S.sc),mn=Math.min(...S.sc),who=v=>S.sc.map((x,i)=>x===v?i:-1).filter(i=>i>=0);
- if(wn)S.wn=wn;else if(mx>=S.goal){if(GAMES[S.g].low){if(who(mn).length<S.n)S.wn=who(mn)}else if(who(mx).length===1)S.wn=who(mx)}
+ if(wn)S.wn=wn;else if(S.g!=='tombola'&&mx>=S.goal){if(GAMES[S.g].low){if(who(mn).length<S.n)S.wn=who(mn)}else if(who(mx).length===1)S.wn=who(mx)}
  if(S.wn)S.ph='end'}
 GAMES.uomo.low=1;
 const nextWith=(S,s,k=1)=>{let i=s;do i=(i+k+S.n)%S.n;while(!S.hands[i].length&&i!==s);return i};
@@ -124,16 +124,31 @@ EX.bugia={
 
 /* ---------- Tombola ---------- */
 const SMO={1:'l’Italia',2:'la bambina',3:'la gatta',4:'il maiale',5:'la mano',6:'quella che guarda a terra',7:'il vaso',8:'la Madonna',9:'la figliolanza',10:'i fagioli',11:'i topolini',12:'il soldato',13:'Sant’Antonio',14:'l’ubriaco',15:'il ragazzo',17:'la disgrazia',18:'il sangue',19:'la risata',20:'la festa',21:'la donna nuda',22:'il matto',23:'lo scemo',24:'le guardie',25:'Natale',26:'Nanninella',27:'il vaso da notte',30:'le palle del tenente',31:'il padrone di casa',32:'il capitone',33:'gli anni di Cristo',34:'la testa',35:'l’uccellino',36:'le nacchere',37:'il monaco',38:'le botte',39:'il cappio',40:'l’ernia',41:'il coltello',42:'il caffè',43:'la donna al balcone',44:'le prigioni',45:'il vino buono',46:'i denari',47:'il morto',48:'il morto che parla',49:'il pezzo di carne',50:'il pane',51:'il giardino',52:'la mamma',53:'il vecchio',54:'il cappello',55:'la musica',56:'la caduta',57:'il gobbo',58:'il pacchetto',59:'i peli',60:'il lamento',61:'il cacciatore',62:'il morto ammazzato',63:'la sposa',64:'la marsina',65:'il pianto',66:'le due zitelle',67:'il totano nella chitarra',68:'la zuppa cotta',69:'sottosopra',70:'il palazzo',72:'lo stupore',73:'l’ospedale',74:'la grotta',75:'Pulcinella',76:'la fontana',77:'i diavoli',79:'il ladro',80:'la bocca',81:'i fiori',82:'la tavola imbandita',83:'il maltempo',84:'la chiesa',85:'le anime del purgatorio',86:'la bottega',87:'i pidocchi',88:'i caciocavalli',89:'la vecchia',90:'la paura'};
-const PRZ=[['Ambo',1,2],['Terno',2,3],['Quaterna',3,4],['Cinquina',4,5],['Tombola',10,15]];
+const PRZ=[['Ambo',2],['Terno',3],['Quaterna',4],['Cinquina',5],['Tombola',15]];
+const TQ=[[10,15,20,25,30],[5,10,15,20,50]], TV=[20,50,100,200,500]; // parti del montepremi in %, valori in centesimi
+const eur=c=>(c<0?'−':'')+(Math.abs(c)/100).toFixed(2).replace('.',',')+'\u00a0€';
+const premi=(tot,k)=>{const u=tot>=200?10:tot>=100?5:1,p=TQ[k].slice(0,4).map(x=>Math.round(tot*x/100/u)*u);return[...p,tot-sum(p)]};
+/* chi deve dare quanto a chi, partendo dai saldi */
+const conti=(S,sc)=>{const b=[...sc],o=[];for(;;){const i=b.indexOf(Math.min(...b)),j=b.indexOf(Math.max(...b)),x=Math.min(-b[i],b[j]);if(!(x>0))return o.length?o.join('. ')+'.':'Siete tutti in pari.';b[i]+=x;b[j]-=x;o.push(nameOf(S,i)+' dà '+eur(x)+' a '+nameOf(S,j))}};
+/* chi tiene il tabellone: con gli amici sempre una persona collegata */
+const cassa=(S,i)=>{const on=x=>x.p&&!x.off&&!x.b,q=S.seats,k=q.filter(on).length;if(k>1||k&&q[i].p)while(!on(q[i]))i=(i+1)%S.n;return i};
 function cartella(){for(;;){const rows=[0,1,2].map(()=>shuffle([0,1,2,3,4,5,6,7,8]).slice(0,5)),cn=Array(9).fill(0);rows.flat().forEach(c=>cn[c]++);if(cn.some(x=>!x))continue;
  const pool=cn.map((k,c)=>shuffle(Array.from({length:c===0?9:c===8?11:10},(_,i)=>c*10+i+(c?0:1))).slice(0,k).sort((a,b)=>a-b));return rows.map(r=>r.sort((a,b)=>a-b).map(c=>pool[c].shift()))}}
 EX.tombola={
- deal({S,H}){H.bag=shuffle(Array.from({length:90},(_,i)=>i+1));S.z={c:S.hands.map(()=>[cartella(),cartella()]),o:[],lv:0,p:S.hands.map(()=>[])};S.turn=-1;S.w=2600;S.msg='Cartelle distribuite, si comincia'},
- act(){return false},
- adv(Q){const{S,H}=Q,z=S.z;if(z.lv>4){const d=z.p.map(p=>sum(p.map(i=>PRZ[i][1])));return done(Q,['Premi'],z.p.map(p=>[p.map(i=>PRZ[i][0]).join(', ')||'nessuno']),d)}
-  const x=H.bag.pop();z.o.push(x);S.msg=x+(SMO[x]?', '+SMO[x]:'');S.w=2700;const need=PRZ[z.lv][2],hit=a=>a.filter(v=>z.o.includes(v)).length,w=z.c.map((cs,i)=>cs.some(c=>z.lv===4?hit(c.flat())===15:c.some(r=>hit(r)>=need))?i:-1).filter(i=>i>=0);
-  if(w.length){w.forEach(i=>z.p[i].push(z.lv));S.msg+='. '+PRZ[z.lv][0]+' di '+w.map(i=>nameOf(S,i)).join(' e ')+'!';z.lv++;S.w=4200}},
- bot(){return{t:'none'}}};
+ /* z.scelta: tutti scelgono insieme, ognuno dal suo telefono; diventa null quando si comincia */
+ deal({S}){const n=S.n,o=()=>Array(n).fill(0);S.z={scelta:o(),k:o(),g:o(),v:S.tv||50,q:S.td||0,o:[],lv:0,p:S.hands.map(()=>[]),r:[],e:cassa(S,S.d)};S.turn=-1;S.msg=''},
+ pre({S,H},s,a){const z=S.z;if(a.t!=='buy'||!int(a.n,0,6)||z.scelta[s])return false;z.scelta[s]=1;z.k[s]=a.n;if(z.scelta.includes(0))return true;
+  if(z.k.filter(Boolean).length<2){z.scelta=z.scelta.map(()=>0);S.msg='Servono almeno due giocatori con le cartelle';return true}
+  z.scelta=null;z.c=z.k.map(k=>Array.from({length:k},cartella));z.m=premi(sum(z.k)*z.v,z.q);H.bag=shuffle(Array.from({length:90},(_,i)=>i+1));z.e=cassa(S,z.e);S.turn=z.e;S.msg='Montepremi '+eur(sum(z.m))+'. Il tabellone è di '+nameOf(S,z.e);return true},
+ act({S,H},s,a){const z=S.z;if(a.t!=='est'||!H.bag.length||z.lv>4)return false;const x=H.bag.pop(),hit=q=>q.filter(v=>z.o.includes(v)).length;z.o.push(x);S.msg=x+(SMO[x]?', '+SMO[x]:'');let won=0;
+  while(z.lv<5){const need=PRZ[z.lv][1],r=[];z.c.forEach((cs,i)=>cs.forEach((c,j)=>{if(z.lv===4){if(hit(c.flat())===15)r.push(i+'.'+j)}else c.forEach((q,y)=>{const k=[i,j,y].join('.');if(hit(q)>=need&&!z.r.includes(k))r.push(k)})}));
+   if(!r.length)break;const w=[...new Set(r.map(k=>+k.split('.')[0]))],m=z.m[z.lv];w.forEach((i,n)=>{z.g[i]+=Math.floor(m/w.length)+(n<m%w.length?1:0);z.p[i].push(z.lv)});z.r=r;won=1;
+   S.msg+='. '+PRZ[z.lv][0]+' di '+w.map(i=>nameOf(S,i)).join(' e ')+', '+eur(m)+(w.length>1?' da dividere':'')+'!';z.lv++}
+  const q=S.seats[s];S.turn=-1;S.w=won?4200:!q.p||q.b?2300:500;return true},
+ adv(Q){const{S}=Q,z=S.z;if(z.lv<5){z.e=cassa(S,z.e);S.turn=z.e;return}
+  const d=z.g.map((x,i)=>x-z.k[i]*z.v),t=S.sc.map((x,i)=>x+d[i]),end=S.r>=S.goal,mx=Math.max(...t);
+  done(Q,['Cartelle','Vinto'],z.g.map((x,i)=>[z.k[i],eur(x)]),d,end?conti(S,t):'Giro '+S.r+' di '+S.goal+'. Al prossimo il tabellone passa a un altro.',end?t.map((x,i)=>x===mx?i:-1).filter(i=>i>=0):null)},
+ bot({S},s){const z=S.z;if(!z.scelta)return{t:'est'};return{t:'buy',n:S.seats[s].p||S.seats.filter(x=>x.p).length>1?0:1+rnd(3)}}};
 
 /* ---------- Domino ---------- */
 const DT=[];for(let a=0;a<7;a++)for(let b=a;b<7;b++)DT.push([a,b]);const dpt=c=>DT[c][0]+DT[c][1];
@@ -195,13 +210,18 @@ EX.dama={
 const FLEET=[5,4,3,3,2];
 function fleet(){for(;;){const used=new Set(),out=[];let ok=true;FLEET.forEach((L,k)=>{for(let t=0;t<80;t++){const v=rnd(2),r=rnd(v?11-L:10),c=rnd(v?10:11-L),cs=Array.from({length:L},(_,i)=>(r+(v?i:0))*10+c+(v?0:i));
   if(cs.some(x=>[-11,-10,-9,-1,0,1,9,10,11].some(d=>used.has(x+d)&&Math.abs((x+d)%10-x%10)<2)))continue;cs.forEach(x=>{used.add(x);out.push(k*100+x)});return}ok=false});if(ok)return out}}
+/* navi fuori posto: quelle che si sovrappongono o si toccano */
+const nMale=N=>{const o=new Set();N.forEach((a,i)=>N.forEach((b,j)=>{if(i<j&&a.some(x=>b.some(y=>Math.abs(x%10-y%10)<2&&Math.abs((x/10|0)-(y/10|0))<2))){o.add(i);o.add(j)}}));return o};
+const nDa=h=>FLEET.map((_,k)=>h.filter(v=>(v/100|0)===k).map(v=>v%100).sort((a,b)=>a-b));
+const nOk=h=>{if(!Array.isArray(h)||h.length!==sum(FLEET)||!h.every(v=>int(v,0,499)))return false;const N=nDa(h);return N.every((c,k)=>{const d=c[1]-c[0];return c.length===FLEET[k]&&(d===1&&(c[0]/10|0)===(c[c.length-1]/10|0)||d===10)&&c.every((x,i)=>x===c[0]+i*d)})&&!nMale(N).size};
 EX.nave={
- deal({S}){S.hands=[fleet(),fleet()];S.z={sh:[{},{}],l:-1}},
+ deal({S}){S.hands=[fleet(),fleet()];S.z={scelta:[0,0],st:S.turn,sh:[{},{}],l:-1};S.turn=-1},
+ pre({S},s,a){const z=S.z;if(a.t!=='pos'||z.scelta[s]||!nOk(a.h))return false;S.hands[s]=[...a.h];z.scelta[s]=1;if(!z.scelta.includes(0)){z.scelta=null;S.turn=z.st;S.msg='Flotte pronte'}return true},
  act({S},s,a){const z=S.z,sh=z.sh[s];if(a.t!=='fire'||!int(a.i,0,99)||sh[a.i])return false;const en=S.hands[1-s],x=en.find(v=>v%100===a.i);z.l=a.i;z.ls=s;const co='ABCDEFGHIJ'[a.i%10]+((a.i/10|0)+1);
   if(x==null){sh[a.i]=1;S.msg=nameOf(S,s)+' spara in '+co+': acqua';S.turn=1-s;return true}sh[a.i]=2;const sp=en.filter(v=>(v/100|0)===(x/100|0)).map(v=>v%100),sunk=sp.every(i=>sh[i]);if(sunk)sp.forEach(i=>sh[i]=3);
   S.msg=nameOf(S,s)+' spara in '+co+': '+(sunk?'colpito e affondato!':'colpito!');if(en.every(v=>sh[v%100]>1)){S.turn=-1;S.w=2600;S.rev=1;z.win=s;S.msg=nameOf(S,s)+' affonda tutta la flotta!'}return true},
  adv(Q){const S=Q.S,w=S.z.win;done(Q,['Tiri'],S.z.sh.map(x=>[Object.keys(x).length]),[0,1].map(i=>i===w?1:0))},
- bot({S},s){const sh=S.z.sh[s],fr_=i=>int(i,0,99)&&!sh[i],near=(i,d)=>Math.abs((i+d)%10-i%10)<2,hit=Object.keys(sh).map(Number).filter(i=>sh[i]===2);
+ bot({S},s){if(S.z.scelta)return{t:'pos',h:S.hands[s]};const sh=S.z.sh[s],fr_=i=>int(i,0,99)&&!sh[i],near=(i,d)=>Math.abs((i+d)%10-i%10)<2,hit=Object.keys(sh).map(Number).filter(i=>sh[i]===2);
   if(hit.length){const line=hit.length>1?(Math.abs(hit[0]-hit[1])>=10?[10,-10]:[1,-1]):[1,-1,10,-10],o=hit.flatMap(i=>line.filter(d=>fr_(i+d)&&near(i,d)).map(d=>i+d));if(o.length)return{t:'fire',i:o[rnd(o.length)]}}
   const bad=i=>[-11,-10,-9,-1,1,9,10,11].some(d=>sh[i+d]===3&&near(i,d));let o=[...Array(100).keys()].filter(i=>!sh[i]&&!(S.lv&&bad(i)));const p=o.filter(i=>((i/10|0)+i%10)%2===0);if(S.lv&&p.length)o=p;if(!o.length)o=[...Array(100).keys()].filter(i=>!sh[i]);return{t:'fire',i:o[rnd(o.length)]}}};
 

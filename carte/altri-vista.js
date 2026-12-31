@@ -8,8 +8,8 @@ const suitI=s=>`<svg class="suit" viewBox="0 0 40 40" role="img" aria-label="${F
 
 VX.chip=(S,s)=>{const z=S.z,g=S.g,c=S.hands[s].length;
  if(g==='yam'){const y=ytot(z.f[s]);return y+(y===1?' punto':' punti')}if(g==='mila')return S.sc[s]+' punti';if(g==='bugia')return z.c[s]?z.c[s]+(z.c[s]===1?' dado':' dadi'):'fuori';
- if(g==='tombola')return z.p[s].length?z.p[s].map(i=>PRZ[i][0]).join(', '):'ancora niente';if(g==='reversi'){const k=z.b.filter(x=>x===s+1).length;return k+(s?k===1?' bianca':' bianche':k===1?' nera':' nere')};if(g==='dama'){const k=z.b.filter(x=>s?x<0:x>0).length;return k+(s?k===1?' rosso':' rossi':k===1?' bianco':' bianchi')};if(g==='fila')return s?'gialli':'rossi';
- if(g==='nave'){const k=navi(S,s);return k+(k===1?' nave':' navi')}
+ if(g==='tombola')return z.scelta?z.scelta[s]?'pronto':'sceglie':z.g[s]?'vinti '+eur(z.g[s]):z.k[s]?z.k[s]+(z.k[s]===1?' cartella':' cartelle'):'salta il giro';if(g==='reversi'){const k=z.b.filter(x=>x===s+1).length;return k+(s?k===1?' bianca':' bianche':k===1?' nera':' nere')};if(g==='dama'){const k=z.b.filter(x=>s?x<0:x>0).length;return k+(s?k===1?' rosso':' rossi':k===1?' bianco':' bianchi')};if(g==='fila')return s?'gialli':'rossi';
+ if(g==='nave'){if(z.scelta)return z.scelta[s]?'pronto':'mette le navi';const k=navi(S,s);return k+(k===1?' nave':' navi')}
  if(g==='pres'){const i=z.rk.indexOf(s);if(i>=0)return i?i+1+'° arrivato':'Presidente';if(z.out.includes(s))return'passo'}
  return c?c+(g==='domino'?(c===1?' tessera':' tessere'):c===1?' carta':' carte'):g==='uomo'?'salvo':'fuori'};
 /* navi ancora a galla del giocatore s, contate dai pezzi affondati */
@@ -41,8 +41,15 @@ VX.bugia=u=>{const{S,m,my,btn,sels}=u,z=S.z,tot=sum(z.c),mine=m>=0?S.hands[m]:[]
  return{t:S.rev&&z.res?`<div class="bidx">${z.q} × ${die(z.f)}</div><div class="rv">${S.hands.map((h,i)=>h.length?`<div><b>${u.nm(i)}</b>${h.map(v=>die(v,'sm '+(v===1||v===z.f?'hit':''))).join('')}</div>`:'').join('')}</div>`:`${z.q?`<p class="note">${u.nm(z.who)} dice</p><div class="bidx">${z.q} × ${die(z.f)}</div>`:'<p>Nessuna scommessa</p>'}<p class="note">${tot} dadi in tavola. Gli Uno valgono per tutto.</p>${mine.length?`<p><b>I tuoi dadi</b></p><div class="dr">${mine.map(v=>die(v)).join('')}</div>`:''}`,
   q:my?`<div class="step">${btn('−',st(q0-1,f0))}<b>${q0}</b>${btn('+',st(q0+1,f0))}<span>×</span>${btn('−',st(q0,f0>2?f0-1:6))}${die(f0,'sm')}${btn('+',st(q0,f0<6?f0+1:2))}</div>${ok?btn('Scommetti',{t:'bid',q:q0,f:f0}):'<p>Devi salire</p>'}${z.q?btn('Dubito!',{t:'doubt'}):''}`:''}};
 
-VX.tombola=u=>{const{S,m}=u,z=S.z,x=z.o[z.o.length-1],s=m<0?0:m,c=z.c[s].map(q=>{const g=Array(27).fill(0);q.forEach((r,y)=>r.forEach(v=>g[y*9+Math.min(8,v/10|0)]=v));return`<div class="crt">${g.map(v=>`<i class="${v?z.o.includes(v)?'n y':'n':''}">${v||''}</i>`).join('')}</div>`}).join('');
- return{t:`<div style="display:flex;gap:14px;align-items:center"><div class="ball">${x||'?'}</div><div><b>${z.lv<5?'Si gioca per: '+PRZ[z.lv][0].toLowerCase():'Tombola!'}</b><p class="note">${z.o.length} numeri usciti</p></div></div><div class="lastn">${z.o.slice(-9,-1).reverse().map(v=>`<span>${v}</span>`).join('·')}</div><div class="tmb">${c}</div>${m>=0&&z.p[m].length?`<p><b>Hai vinto: ${z.p[m].map(i=>PRZ[i][0].toLowerCase()).join(', ')}</b></p>`:''}`,q:`<p style="font-size:18px">${u.esc(S.msg)}</p>`}};
+VX.tombola=u=>{const{S,m,my,btn,nm}=u,z=S.z,x=z.o[z.o.length-1];
+ if(z.scelta){const f=S.seats.map((_,i)=>i).filter(i=>!z.scelta[i]),tot=sum(z.k)*z.v;
+  return{t:`<p class="note">Giro ${S.r} di ${S.goal}</p><p style="font-size:20px"><b>Una cartella vale ${eur(z.v)}</b></p><p>Il tabellone lo tiene <b>${z.e===m?'te':nm(z.e)}</b>.</p><p>Montepremi finora: <b>${eur(tot)}</b></p><p class="note">${PRZ.map((p,i)=>p[0]+' '+TQ[z.q][i]+'%').join(' · ')}</p>`.replace('lo tiene <b>te</b>','lo tieni <b>tu</b>'),
+   q:my?`<p>${S.msg?u.esc(S.msg)+'. ':''}Quante cartelle prendi?</p>${[1,2,3,4,5,6].map(n=>btn(n,{t:'buy',n},'num')).join('')}${btn('Salto il giro',{t:'buy',n:0},'sml')}`:f.length?`Aspettiamo ${f.map(nm).join(', ')}`:''}}
+ const c=m<0?'':z.c[m].map((q,j)=>{const g=Array(27).fill(0);q.forEach((r,y)=>r.forEach(v=>g[y*9+Math.min(8,v/10|0)]=v));return`<div class="crt">${g.map(v=>`<i class="${v?z.o.includes(v)?'n y':'n':''}">${v||''}</i>`).join('')}</div>`}).join(''),
+  pr=`<div class="pte">${PRZ.map((p,i)=>`<span class="${i===z.lv?'ora':i<z.lv?'via':''}">${p[0]}<b>${eur(z.m[i])}</b><small>${i<z.lv?z.p.map((l,s)=>l.includes(i)?nm(s):'').filter(Boolean).join(', '):'&nbsp;'}</small></span>`).join('')}</div>`,
+  tab=m<0||z.e===m?`<div class="tbn" role="img" aria-label="Tabellone">${Array.from({length:90},(_,i)=>`<i class="${z.o.includes(i+1)?i+1===x?'y ul':'y':''}">${i+1}</i>`).join('')}</div>`:'';
+ return{t:`<div style="display:flex;gap:14px;align-items:center"><div class="ball">${x||'?'}</div><div><b>${z.lv<5?'Si gioca per: '+PRZ[z.lv][0].toLowerCase():'Tombola!'}</b><p class="note">${z.o.length===1?'1 numero uscito':z.o.length+' numeri usciti'} · in palio ${eur(sum(z.m))}</p><div class="lastn">${z.o.slice(-7,-1).reverse().map(v=>`<span>${v}</span>`).join('·')}</div></div></div>${pr}${tab}<div class="tmb">${c||(m<0?'':'<p class="note">Questo giro non hai cartelle.</p>')}</div>`,
+  q:my?`<p>${S.msg?u.esc(S.msg):'Il tabellone è tuo'}</p>${btn('Estrai un numero',{t:'est'},'est')}`:`<p style="font-size:18px">${u.esc(S.msg)}</p>`}};
 
 VX.domino=u=>{const{S,m,my,sels,btn}=u,z=S.z,c=sels[0],f=c!=null?dfit(z,c):[],can=m>=0&&S.hands[m].some(x=>dfit(z,x).length),L=z.ch.length;
  return{t:`<div class="chn">${z.ch.map(([a,b],i)=>tile(a,b,L>1&&i===(z.nw?L-1:0)?'nw':'')).join('')||'<p class="note">La prima tessera è libera</p>'}</div><p class="note">Nel mazzo: ${z.dk}</p>`,
@@ -59,7 +66,23 @@ VX.dama=u=>{const{S,m,my,sels}=u,z=S.z,M=my?dmoves(z.b,m):[],a=sels[0],from=new 
  const ord=[...Array(64).keys()];if(m===1)ord.reverse();
  return{t:board(8,8,ord.map(i=>{const v=z.b[i];return xb(to[i]?{t:'mv',p:to[i]}:from.has(i)?{sel:a===i?[]:[i]}:null,(((i>>3)+(i&7))%2?'wh':'bk')+(to[i]?' to':'')+(a===i||a==null&&from.has(i)?' hi':z.l.includes(i)?' la':''),v?disc(...C[v>0?0:1],Math.abs(v)===2):'',`Casella ${i+1}`)}).join('')),
   q:my?`${S.msg?u.esc(S.msg)+'. ':''}${M[0]?.x.length?'Devi mangiare':'Tocca a te'}: ${a==null?'scegli un pezzo':'scegli dove andare'}`:''}};
-VX.nave=u=>{const{S,m,my}=u,z=S.z,s=m<0?0:m,me=z.sh[s],en=z.sh[1-s],mine=new Set((S.hands[s]||[]).filter(x=>x!=null).map(x=>x%100)),his=new Set(S.rev||S.ph!=='play'?S.hands[1-s].filter(x=>x!=null).map(x=>x%100):[]);
+/* le mie navi mentre le dispongo: N = caselle di ogni nave, k = nave scelta */
+const NAVI={id:'',N:[],k:0,
+ apri(id,h){if(this.id!==id){this.id=id;this.N=nDa(h);this.k=0}},
+ metti(k,r,c,v){const L=FLEET[k];r=Math.max(0,Math.min(v?10-L:9,r));c=Math.max(0,Math.min(v?9:10-L,c));this.N[k]=Array.from({length:L},(_,i)=>(r+(v?i:0))*10+c+(v?0:i))},
+ vert(k){return this.N[k][1]-this.N[k][0]===10},
+ trova(i){return this.N.findIndex(c=>c.includes(i))},
+ gira(){const a=this.N[this.k][0];this.metti(this.k,a/10|0,a%10,!this.vert(this.k))},
+ caso(){this.N=nDa(fleet())},
+ tocca(i){const k=this.trova(i);if(k<0)this.metti(this.k,i/10|0,i%10,this.vert(this.k));else if(k===this.k)this.gira();else this.k=k},
+ mano(){return this.N.flatMap((c,k)=>c.map(x=>k*100+x))},
+ classi(){const M=nMale(this.N);return Array.from({length:100},(_,i)=>{const l=this.N.map((c,k)=>c.includes(i)?k:-1).filter(k=>k>=0);return!l.length?'':'s'+(l.includes(this.k)?' sc':'')+(l.some(k=>M.has(k))?' no':'')})}};
+VX.nave=u=>{const{S,m,my}=u,z=S.z;
+ if(z.scelta){if(m<0)return{t:'<p>I due giocatori stanno mettendo le navi.</p>',q:' '};
+  if(!z.scelta[m]&&!S.hands[m].includes(null))NAVI.apri(S.mid+'/'+S.r,S.hands[m]);const pr=z.scelta[m],C=NAVI.N.length?NAVI.classi():Array(100).fill(''),male=C.some(x=>x.includes('no'));
+  return{t:`${`<div class="bdw"><div class="bd ${pr?'':'pos'}" style="--c:10;--q:10">${C.map((c,i)=>`<button ${pr?'disabled':`data-a="nav" data-v="${i}"`} class="${pr?c.replace(' sc',''):c}" aria-label="${'ABCDEFGHIJ'[i%10]}${(i/10|0)+1}"></button>`).join('')}</div></div>`}${pr?'':'<p class="note">Trascina una nave dove vuoi. Toccala per sceglierla, toccala ancora per girarla.</p>'}`,
+   q:my?`${male?'<p>Le navi rosse si toccano: spostale</p>':'<p>Metti le tue navi</p>'}<button data-a="nav" data-v="gira">Gira</button><button data-a="nav" data-v="caso">Mischia</button><button data-a="navok" ${male?'disabled':''}>Pronto</button>`:`Flotta pronta. Aspettiamo ${u.nm(1-m)}`}}
+ const s=m<0?0:m,me=z.sh[s],en=z.sh[1-s],mine=new Set((S.hands[s]||[]).filter(x=>x!=null).map(x=>x%100)),his=new Set(S.rev||S.ph!=='play'?S.hands[1-s].filter(x=>x!=null).map(x=>x%100):[]);
  return{t:`${board(10,10,[...Array(100).keys()].map(i=>xb(my&&!me[i]?{t:'fire',i}:null,(me[i]?'h'+me[i]:his.has(i)?'s':'')+(z.ls===s&&z.l===i?' la':''),'',`${'ABCDEFGHIJ'[i%10]}${(i/10|0)+1}`)).join(''))}<div style="display:flex;gap:12px;align-items:center"><div class="bd mini" style="--c:10;--q:10">${[...Array(100).keys()].map(i=>`<i class="${mine.has(i)?'s ':''}${en[i]?'h'+en[i]:''}${z.ls===1-s&&z.l===i?' la':''}"></i>`).join('')}</div><p class="note"><b>${m<0?u.nm(0):'La tua flotta'}</b><br>${navi(S,s)} navi a galla su 5<br>All’altro: ${navi(S,1-s)} su 5</p></div>`,q:my?`${S.msg?u.esc(S.msg)+'. ':''}Tocca a te: scegli dove sparare`:''}};
 
 const bmini=f=>`<svg viewBox="0 0 120 44">${f}</svg>`;
