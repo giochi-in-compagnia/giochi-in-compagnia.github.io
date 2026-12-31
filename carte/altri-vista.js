@@ -7,9 +7,9 @@ const disc=(c1,c2,k)=>`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="4
 const suitI=s=>`<svg class="suit" viewBox="0 0 40 40" role="img" aria-label="${FS[s]}"><rect width="40" height="40" rx="9" fill="#fffaf0"/><use href="#h${s}" x="7" y="7" width="26" height="26"/></svg>`;
 
 VX.chip=(S,s)=>{const z=S.z,g=S.g,c=S.hands[s].length;
- if(g==='yam')return ytot(z.f[s])+' punti';if(g==='mila')return S.sc[s]+' punti';if(g==='bugia')return z.c[s]?z.c[s]+(z.c[s]===1?' dado':' dadi'):'fuori';
- if(g==='tombola')return z.p[s].length?z.p[s].map(i=>PRZ[i][0]).join(', '):'ancora niente';if(g==='reversi')return z.b.filter(x=>x===s+1).length+' pedine';if(g==='dama')return z.b.filter(x=>s?x<0:x>0).length+' pezzi';if(g==='fila')return s?'gialli':'rossi';
- if(g==='nave')return 5-new Set(S.hands[1-s]&&Object.entries(z.sh[1-s]).filter(e=>e[1]===3).map(e=>e[0])).size>=0?navi(S,s)+' navi':'';
+ if(g==='yam'){const y=ytot(z.f[s]);return y+(y===1?' punto':' punti')}if(g==='mila')return S.sc[s]+' punti';if(g==='bugia')return z.c[s]?z.c[s]+(z.c[s]===1?' dado':' dadi'):'fuori';
+ if(g==='tombola')return z.p[s].length?z.p[s].map(i=>PRZ[i][0]).join(', '):'ancora niente';if(g==='reversi'){const k=z.b.filter(x=>x===s+1).length;return k+(s?k===1?' bianca':' bianche':k===1?' nera':' nere')};if(g==='dama'){const k=z.b.filter(x=>s?x<0:x>0).length;return k+(s?k===1?' rosso':' rossi':k===1?' bianco':' bianchi')};if(g==='fila')return s?'gialli':'rossi';
+ if(g==='nave'){const k=navi(S,s);return k+(k===1?' nave':' navi')}
  if(g==='pres'){const i=z.rk.indexOf(s);if(i>=0)return i?i+1+'° arrivato':'Presidente';if(z.out.includes(s))return'passo'}
  return c?c+(g==='domino'?(c===1?' tessera':' tessere'):c===1?' carta':' carte'):g==='uomo'?'salvo':'fuori'};
 /* navi ancora a galla del giocatore s, contate dai pezzi affondati */

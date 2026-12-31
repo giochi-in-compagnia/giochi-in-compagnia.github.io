@@ -1,5 +1,5 @@
 /* Carte in compagnia: la pagina si prende sempre fresca dalla rete; se la rete manca o non risponde in 4 secondi parte la copia di riserva */
-const V='carte-v12',BASE=['./','altri.js?v=10','altri-vista.js?v=9','nuovi.js?v=1','font/caprasimo.woff2','font/figtree.woff2','lib/mqtt.min.js','lib/qrcode.js','app.webmanifest','icone/icona-180.png','icone/icona-192.png','img/legno.webp','img/legno-v.webp','img/panno.webp','img/tela.webp','img/venature.webp'];
+const V='carte-v13',BASE=['./','altri.js?v=10','altri-vista.js?v=10','nuovi.js?v=2','font/caprasimo.woff2','font/figtree.woff2','lib/mqtt.min.js','lib/qrcode.js','app.webmanifest','icone/icona-180.png','icone/icona-192.png','img/legno.webp','img/legno-v.webp','img/panno.webp','img/tela.webp','img/venature.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(BASE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('carte-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const copia=r=>caches.open(V).then(c=>c.match(r));
