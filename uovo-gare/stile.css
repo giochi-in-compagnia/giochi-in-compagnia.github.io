@@ -63,3 +63,4 @@ button{transition:transform .12s cubic-bezier(.3,1.6,.5,1),box-shadow .12s,filte
 .zone[data-l=v]{box-shadow:inset 0 0 0 clamp(14px,2.4vw,28px) #35c84c}.zone[data-l=r]{box-shadow:inset 0 0 0 clamp(14px,2.4vw,28px) #ff3b2f}.zone[data-k=stella]~#cen{font-size:clamp(54px,11vw,120px);top:32px}
 .piat{position:absolute;left:50%;top:0;width:min(88%,38vh);aspect-ratio:1;transform:translateX(-50%);border:6px solid var(--ink);border-radius:50%;background:radial-gradient(#8be28f 0 22%,#fff 23% 40%,#ffb3a8 41%);display:grid;place-items:center;box-shadow:0 8px 0 var(--ink)}.piat i{width:28%;aspect-ratio:.86;border:4px solid var(--ink);border-radius:50% 50% 48% 48%/60% 60% 42% 42%;background:#fff3cf}.piat.ris{border-color:#ff3b2f}.piat.giu i{opacity:.25}
 .zone[data-k=orologio]~#cen{font-size:clamp(44px,8vw,92px);white-space:pre}
+#ov .opts button .nor{margin-left:auto;padding-left:.4em;font:400 1.3em/1 "Lilita One",sans-serif;color:#c9281c}
