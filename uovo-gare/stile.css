@@ -54,3 +54,5 @@ button{transition:transform .12s cubic-bezier(.3,1.6,.5,1),box-shadow .12s,filte
 .qr{padding:2px;overflow:hidden}
 .pm{flex-direction:column;align-items:center;line-height:1.15}.pm small{display:block;font:700 13px/1.2 Nunito,sans-serif;opacity:.85}.pm:has(.ko){background:#ffd21f!important;color:#2a2140!important}.pm .ko{color:#2a2140!important;opacity:1}
 #sale .cre{margin:12px auto 0;text-align:center}
+
+#die.scu{animation:scudado .16s linear infinite}@keyframes scudado{0%,100%{transform:translate(-4px,2px) rotate(-7deg)}50%{transform:translate(4px,-3px) rotate(7deg)}}

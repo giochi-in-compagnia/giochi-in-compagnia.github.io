@@ -245,7 +245,7 @@ EX.burraco={
  find(h){const o=[],N=h.filter(c=>!bw(c));for(let r=1;r<14;r++){const g=N.filter(c=>fr(c)===r);if(g.length>2)o.push(g)}
   for(let u=0;u<4;u++){const by=v=>h.find(c=>!jol(c)&&fu(c)===u&&fr(c)===(v===14?1:v));let a=[];for(let v=1;v<16;v++){const c=v<15?by(v):null;if(c!=null&&!a.includes(c))a.push(c);else{if(a.length>2)o.push(a);a=c!=null?[c]:[]}}}return o.sort((a,b)=>b.length-a.length)},
  bot(Q,s){const{S}=Q,z=S.z,h=S.hands[s],t=s%2,M=z.m[t],fit=(cs,i)=>bmeld([...M[i],...cs]);
-  if(!z.dr){const u=z.up,p=[...h,...u],gain=u.some(c=>!bw(c)&&M.some((_,i)=>fit([c],i)))||u.some(bw)||this.find(p).length>this.find(h).length||u.length>4&&rnd(3)===0;return{t:u.length&&gain&&(u.length<14||h.length<14)?'up':'draw'}}
+  if(!z.dr){const u=z.up,p=[...h,...u],gain=u.some(c=>!bw(c)&&M.some((_,i)=>fit([c],i)))||u.some(bw)||this.find(p).length>this.find(h).length||u.length>4&&rnd(3)===0;/* con uno scarto solo ogni tanto pesca comunque: se no due computer potrebbero passarsi la stessa carta all'infinito */return{t:u.length&&gain&&(u.length<14||h.length<14)&&(u.length>1||rnd(4))?'up':'draw'}}
   const ok=(x,ms)=>this.left(S,t,h.filter(c=>!x.includes(c)),ms);
   for(let i=0;i<M.length;i++)for(const c of h)if(!bw(c)){const m=fit([c],i);if(m&&(m.w!=null||bmeld(M[i]).w==null)&&ok([c],M.map((q,j)=>j===i?m.c:q)))return{t:'att',i,x:[c]}}
   for(const x of this.find(h)){const m=bmeld(x);if(m&&ok(x,[...M,m.c]))return{t:'meld',x}}
